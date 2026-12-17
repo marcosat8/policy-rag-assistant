@@ -1,0 +1,15 @@
+[project]
+name = "policy-rag"
+version = "0.1.0"
+description = "RAG assistant over company policies (decisions in progress, see docs/decisiones/)."
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
