@@ -17,8 +17,8 @@ ADR 0011.
 
 ## Status
 
-Problem definition, constraints, the environment manager and the policy
-catalogue are decided (ADR 0001–0014). Next: designing and writing the policy
+Problem definition, constraints, the environment manager, the policy
+catalogue and which policies are restricted are decided (ADR 0001–0015). Next: designing and writing the policy
 documents and the simulated repository, then the evaluation set.
 
 ## Requirements
