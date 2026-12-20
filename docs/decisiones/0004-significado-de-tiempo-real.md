@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-12-18
 - Decided by: project owner
+- Amended: 2026-12-20 — vacation example adapted to Spain (ADR 0019); first
+  recorded as 14 to 15 days.
 
 ## Context
 
@@ -10,7 +12,7 @@ The project goal says the assistant "answers in real time". That phrase covers
 two independent properties that are designed differently:
 
 1. **Data freshness** — how long until a policy change in the document
-   repository is reflected in answers (e.g. vacation days going from 14 to 15
+   repository is reflected in answers (e.g. vacation days going from 22 to 23 working days
    in a new version of the documents, the `v2` scenario).
 2. **Response speed** — how long an employee waits between asking and reading
    the answer.
