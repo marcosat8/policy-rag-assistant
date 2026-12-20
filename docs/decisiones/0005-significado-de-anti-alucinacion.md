@@ -3,12 +3,14 @@
 - Status: Accepted
 - Date: 2026-12-18
 - Decided by: project owner
+- Amended: 2026-12-20 — vacation example adapted to Spain (ADR 0019); first
+  recorded as 20 vs. 14 days.
 
 ## Context
 
 A language model hallucinates when it states something confidently that no
 source supports. In a policy assistant this means inventing a rule (e.g. "you
-get 20 vacation days" when the policy says 14). Hallucination cannot be
+get 30 working days of vacation" when the policy says 22). Hallucination cannot be
 eliminated, only reduced and made visible. Three behaviours had to be decided:
 what happens without enough information, how strictly answers must be backed,
 and when the check happens given progressive text (ADR 0004).

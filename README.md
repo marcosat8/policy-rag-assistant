@@ -18,9 +18,11 @@ ADR 0011.
 ## Status
 
 Problem definition, constraints, the environment manager, the policy
-catalogue, which policies are restricted, their formats, the `v2` scenario
-and the cross-references are decided (ADR 0001–0018). Next: writing the policy
-documents and the simulated repository, then the evaluation set.
+catalogue, which policies are restricted, their formats, the `v2` scenario,
+the cross-references and the writing conventions are decided
+(ADR 0001–0019). The text of the policy documents (base and `v2`) and their
+fact sheet are written in [`policies/`](policies/). Next: producing the PDF and
+Word files and the simulated repository, then the evaluation set.
 
 ## Requirements
 

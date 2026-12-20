@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-12-18
 - Decided by: project owner
+- Amended: 2026-12-20 — vacation figures adapted to Spain (ADR 0019); first
+  recorded as 14 to 15 days.
 
 ## Context
 
@@ -11,7 +13,7 @@ evaluation set: questions with known correct answers, run against the assistant
 to measure it, so every change can be shown to improve or degrade quality. The
 policy documents are written first, as a preparation step, to support this:
 policies with concrete facts, and a `v2` scenario (a new version of the
-documents) that changes vacation days from 14 to 15, adds a policy and removes
+documents) that changes vacation days from 22 to 23 working days, adds a policy and removes
 another.
 
 ## Alternatives considered
@@ -44,7 +46,7 @@ What to measure (any combination):
   2. **Abstention** — the assistant abstains when the answer is not in the
      policies, and does not abstain when it is.
   3. **Change detection** — after updating to `v2`, answers reflect the new
-     facts (15 vacation days, the new AI policy) and never cite the removed
+     facts (23 working days of vacation, the new AI policy) and never cite the removed
      policy (ADR 0004).
   4. **Speed** — time until the first verified sentence is shown (ADR 0004,
      0005).
