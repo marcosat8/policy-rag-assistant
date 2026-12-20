@@ -33,7 +33,7 @@ Density:
 Reference style:
 
 - **By name** — "see the Expenses policy"; natural but imprecise.
-- **By name, code and section** — "see the Expenses policy (POL-FIN-003),
+- **By name, code and section** — "see the Expenses policy (POL-FIN-001),
   section 4"; precise, traceable to a section (ADR 0006), and followable by the
   assistant.
 
@@ -73,8 +73,8 @@ Mentioning restricted documents from general ones:
   | Added | AI usage → Code of conduct |
 
 - **References are written with name, code and section**, e.g. "see the
-  Expenses and per diems policy (POL-FIN-003), section 4". The code scheme is
-  set when the documents are written (ADR 0014).
+  Expenses and per diems policy (POL-FIN-001), section 4". The code scheme is
+  set in ADR 0019.
 - **General policies may name a restricted document and state that it is
   restricted, but never include its content.**
 
