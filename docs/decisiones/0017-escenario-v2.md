@@ -3,6 +3,9 @@
 - Status: Accepted
 - Date: 2026-12-18
 - Decided by: project owner
+- Amended: 2026-12-20 — vacation figures adapted to Spain (ADR 0019); first
+  recorded as 14 to 15 days. Also amended: Training and development is not
+  untouched; its travel reference changes in `v2` (ADR 0018).
 
 ## Context
 
@@ -12,7 +15,7 @@ answers must reflect the new facts and never cite a removed policy.
 
 Part of it was already fixed by ADR 0007:
 
-- a changed fact: vacation days go from 14 to 15 (Vacations and leave, PDF);
+- a changed fact: vacation days go from 22 to 23 working days (Vacations and leave, PDF);
 - an added policy: a new AI usage policy.
 
 Still open were which policy is removed, the format of the AI policy, and any
@@ -49,14 +52,13 @@ The `v2` scenario contains these changes:
 
 | # | Change | Document | Format | Access |
 |---|--------|----------|--------|--------|
-| 1 | Vacation days change from 14 to 15 | Vacations and leave | PDF | General |
+| 1 | Vacation days change from 22 to 23 working days | Vacations and leave | PDF | General |
 | 2 | New AI usage policy is added | AI usage (new) | PDF | General |
 | 3 | Business travel is removed; its rules move into Expenses | Business travel → Expenses and per diems | Word | General |
 | 4 | A per diem amount changes in the per diem table | Expenses and per diems | Word | General |
 | 5 | Salary bands are revised | Compensation and salary bands | PDF | Restricted |
 
-Documents untouched by `v2`: Remote and hybrid work, Training and development,
-Expenses annex (5a), Code of conduct, Information security, Warehouse health
+Documents untouched by `v2`: Remote and hybrid work, Expenses annex (5a), Code of conduct, Information security, Warehouse health
 and safety.
 
 ## Consequences
