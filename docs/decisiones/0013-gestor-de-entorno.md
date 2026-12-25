@@ -1,42 +1,46 @@
-# ADR 0013 — Environment and dependency manager: uv
+# ADR 0013 — Gestor de entorno y dependencias: uv
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-The project is written in Python 3.12. It needs an isolated environment per
-project, a declared list of dependencies and a lock of their exact versions, so
-that the same code produces the same results on any machine. Reproducibility
-matters especially for the evaluation set (ADR 0007): two evaluation runs must
-use the same packages to be comparable.
+El proyecto está escrito en Python 3.12. Necesita un entorno aislado por
+proyecto, una lista declarada de dependencias y un bloqueo de sus versiones
+exactas, para que el mismo código produzca los mismos resultados en cualquier
+máquina. La reproducibilidad importa especialmente para el conjunto de
+evaluación (ADR 0007): dos ejecuciones de la evaluación deben usar los mismos
+paquetes para ser comparables.
 
-The project runs on a personal PC (ADR 0008) and calls an external AI service;
-it does not need locally compiled scientific or GPU packages.
+El proyecto se ejecuta en un ordenador personal (ADR 0008) y llama a un servicio
+de IA externo; no necesita paquetes científicos ni de GPU compilados en local.
 
-## Alternatives considered
+## Alternativas consideradas
 
-- **uv** — one tool that installs Python versions, creates the virtual
-  environment and resolves, locks (`uv.lock`) and installs dependencies from
-  the standard `pyproject.toml`; very fast. Relatively new (2024).
-- **conda** — strong for scientific packages with C/CUDA dependencies; heavier
-  and slower, environments live outside the project, locking is less natural.
-- **pip + venv** — ships with Python and is universally known; no real
-  lockfile and Python versions are managed by hand.
-- **Poetry** — mature with a lockfile; slower than uv and does not manage
-  Python versions.
+- **uv** — una sola herramienta que instala versiones de Python, crea el entorno
+  virtual y resuelve, bloquea (`uv.lock`) e instala las dependencias a partir del
+  `pyproject.toml` estándar; muy rápida. Relativamente nueva (2024).
+- **conda** — fuerte en paquetes científicos con dependencias de C/CUDA; más
+  pesada y lenta, los entornos residen fuera del proyecto y el bloqueo es menos
+  natural.
+- **pip + venv** — viene con Python y lo conoce todo el mundo; no tiene un
+  fichero de bloqueo real y las versiones de Python se gestionan a mano.
+- **Poetry** — madura y con fichero de bloqueo; más lenta que uv y no gestiona
+  versiones de Python.
 
-## Decision
+## Decisión
 
-**The project uses uv** as its Python version, environment and dependency
-manager.
+**El proyecto usa uv** como gestor de versiones de Python, de entorno y de
+dependencias.
 
-## Consequences
+## Consecuencias
 
-- `pyproject.toml` declares the dependencies; `uv.lock` pins their exact
-  versions and is committed; `.python-version` pins Python 3.12.
-- `.venv/` is local, ignored by git and can always be rebuilt with `uv sync`.
-- Everyday commands: `uv sync` to set up the environment, `uv add <package>`
-  to add a dependency, `uv run <command>` to run inside the environment.
-- Development-only tools (such as pytest) go in the `dev` dependency group.
+- `pyproject.toml` declara las dependencias; `uv.lock` fija sus versiones
+  exactas y se incluye en los commits; `.python-version` fija Python 3.12.
+- `.venv/` es local, git lo ignora y siempre puede reconstruirse con `uv sync`.
+- Comandos habituales: `uv sync` para preparar el entorno, `uv add <package>`
+  para añadir una dependencia y `uv run <command>` para ejecutar dentro del
+  entorno.
+- Las herramientas solo de desarrollo (como pytest) van en el grupo de
+  dependencias `dev`.

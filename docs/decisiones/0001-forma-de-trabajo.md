@@ -1,39 +1,45 @@
-# ADR 0001 — Way of working
+# ADR 0001 — Forma de trabajo
 
-- Status: Accepted
-- Date: 2026-12-17
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-17
+- Decidido por: responsable del proyecto
+- Enmendada: 2026-12-25 — quién escribe cada componente se decide por
+  componente, antes de empezarlo.
 
-## Context
+## Contexto
 
-This project is built with an AI coding agent. The goal is not only a working
-system but to understand how such a system is designed: the value lies in the
-decisions and their rationale, not just in the code. Without an explicit
-process, the agent tends to make architecture and technology choices on its
-own, and the reasoning behind them is lost.
+Este proyecto se construye con un agente de código de IA. El objetivo no es solo
+un sistema que funcione, sino entender cómo se diseña un sistema así: el valor
+está en las decisiones y en sus motivos, no solo en el código. Sin un proceso
+explícito, el agente tiende a tomar por su cuenta decisiones de arquitectura y
+de tecnología, y el razonamiento que las sustenta se pierde.
 
-## Decision
+## Decisión
 
-1. **Process.** For every decision the agent states the problem and presents
-   2–4 alternatives with trade-offs and a non-binding recommendation; the owner
-   discusses and decides.
-2. **Order.** Decisions flow from problem → constraints → technology. No
-   technology is chosen before the problem and constraints that justify it.
-3. **Record.** One ADR per decision in `docs/decisiones/`, numbered
-   sequentially (context, alternatives, decision, consequences).
-4. **Code authorship.** Mixed: the agent writes scaffolding and boilerplate; the
-   owner writes the key logic with guidance.
+1. **Proceso.** Para cada decisión, el agente plantea el problema y presenta
+   2–4 alternativas con sus ventajas e inconvenientes y una recomendación no
+   vinculante; el responsable del proyecto lo debate y decide.
+2. **Orden.** Las decisiones van del problema → las restricciones → la
+   tecnología. No se elige ninguna tecnología antes del problema y de las
+   restricciones que la justifican.
+3. **Registro.** Una ADR por decisión en `docs/decisiones/`, con numeración
+   correlativa (contexto, alternativas, decisión, consecuencias).
+4. **Autoría del código.** Mixta: el agente escribe la estructura inicial y el
+   código repetitivo; el responsable del proyecto escribe la lógica clave con
+   guía. No hay una línea fija entre ambos: antes de empezar cada componente, el
+   agente pregunta al responsable del proyecto quién lo escribe.
 
-## Alternatives considered
+## Alternativas consideradas
 
-- Agent decides and implements everything: rejected, the owner would not own
-  or understand the design.
-- Single decision log / no written record: rejected, ADRs keep each rationale
-  findable and reviewable.
-- Agent writes all code / owner writes all code: rejected in favour of mixed.
+- El agente decide e implementa todo: descartada, el responsable del proyecto no
+  sería dueño del diseño ni lo entendería.
+- Un único registro de decisiones / ningún registro escrito: descartada, las ADR
+  permiten encontrar y revisar cada motivo.
+- El agente escribe todo el código / el responsable del proyecto escribe todo el
+  código: descartadas en favor de la autoría mixta.
 
-## Consequences
+## Consecuencias
 
-- Every architecture and technology choice must be decided explicitly and
-  recorded before it is implemented.
-- The `docs/decisiones/` folder documents how the system was designed and why.
+- Toda decisión de arquitectura y de tecnología debe tomarse explícitamente y
+  registrarse antes de implementarse.
+- La carpeta `docs/decisiones/` documenta cómo se diseñó el sistema y por qué.

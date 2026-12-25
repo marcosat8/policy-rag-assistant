@@ -1,43 +1,46 @@
-# Acme Logística policy sources
+# Fuentes de las políticas de Acme Logística
 
-> **This README is not a policy and must never be ingested.** Only files named
-> `POL-*.md` are policy documents. Ingestion must read `POL-*.md` files only.
+> **Este README no es una política y nunca debe ingerirse.** Solo los ficheros
+> llamados `POL-*.md` son documentos de política. La ingesta debe leer únicamente
+> ficheros `POL-*.md`.
 
-Text sources for the fictional Acme Logística S.A. policy documents (ADR 0012–0019),
-written in Spanish from Spain. Producing the PDF and Word files is a later step.
+Fuentes de texto de los documentos de política de la empresa ficticia Acme Logística
+S.A. (ADR 0012–0019), escritas en español de España. Generar los ficheros PDF y Word
+es un paso posterior.
 
-## Layout
+## Estructura
 
-| Path | Content |
-|------|---------|
-| `fact-sheet.md` | Source of truth for every hard fact (days, amounts, limits, bands, steps, sections, references, versions, dates, `v2` changes). Not a policy; never ingested. |
-| `base/POL-*.md` | The 10 documents of the base version, effective 1 February 2026. |
-| `v2/POL-*.md` | Only the documents that are new or changed in `v2`, effective 1 January 2027. Each is a complete document, not a diff. |
+| Ruta | Contenido |
+|------|-----------|
+| `fact-sheet.md` | Fuente de verdad de todos los datos concretos (días, importes, límites, bandas, pasos, secciones, referencias, versiones, fechas, cambios de `v2`). No es una política; nunca se ingiere. |
+| `base/POL-*.md` | Los 10 documentos de la versión base, en vigor desde el 1 de febrero de 2026. |
+| `v2/POL-*.md` | Solo los documentos nuevos o modificados en `v2`, en vigor desde el 1 de enero de 2027. Cada uno es un documento completo, no un diff. |
 
-The full `v2` set has 10 documents: the files in `v2/` plus the base documents that
-carry over unchanged.
+El conjunto completo de `v2` tiene 10 documentos: los ficheros de `v2/` más los
+documentos base que se mantienen sin cambios.
 
-## `v2` changes (files in `v2/`)
+## Cambios de `v2` (ficheros de `v2/`)
 
-| Code | Version | Change |
-|------|---------|--------|
-| POL-HR-001 | 2.0 | Vacation days 22 → 23 working days; seniority totals 23/24/25 |
-| POL-HR-003 | 2.0 | Salary bands revised (restricted document) |
-| POL-HR-004 | 1.1 | Travel reference now points to POL-FIN-001, section 8 |
-| POL-FIN-001 | 2.0 | Full domestic per diem 45,00 € → 50,00 €; new section 8 (business travel); closing section renumbered 8 → 9 |
-| POL-SEC-002 | 1.0 | New AI usage policy (general, PDF) |
+| Código | Versión | Cambio |
+|--------|---------|--------|
+| POL-HR-001 | 2.0 | Días de vacaciones de 22 → 23 días laborables; totales por antigüedad 23/24/25 |
+| POL-HR-003 | 2.0 | Bandas salariales revisadas (documento restringido) |
+| POL-HR-004 | 1.1 | La referencia a viajes apunta ahora a POL-FIN-001, sección 8 |
+| POL-FIN-001 | 2.0 | Dieta nacional completa de 45,00 € → 50,00 €; nueva sección 8 (viajes de trabajo); la sección final pasa de 8 → 9 |
+| POL-SEC-002 | 1.0 | Nueva política de uso de IA (general, PDF) |
 
-## Carried over unchanged from `base/`
+## Se mantienen sin cambios de `base/`
 
-| Code | Version | Effective |
-|------|---------|-----------|
-| POL-HR-002 | 1.0 | 1 February 2026 |
-| POL-FIN-001-A | 1.0 | 1 February 2026 |
-| POL-CMP-001 | 1.0 | 1 February 2026 |
-| POL-SEC-001 | 1.0 | 1 February 2026 |
-| POL-OPS-001 | 1.0 | 1 February 2026 |
+| Código | Versión | En vigor |
+|--------|---------|----------|
+| POL-HR-002 | 1.0 | 1 de febrero de 2026 |
+| POL-FIN-001-A | 1.0 | 1 de febrero de 2026 |
+| POL-CMP-001 | 1.0 | 1 de febrero de 2026 |
+| POL-SEC-001 | 1.0 | 1 de febrero de 2026 |
+| POL-OPS-001 | 1.0 | 1 de febrero de 2026 |
 
-## Removed in `v2`
+## Retirada en `v2`
 
-POL-FIN-002 (Business travel) is withdrawn on 1 January 2027 and is not part of `v2`.
-Its rules now live in POL-FIN-001, section 8. The code is never reused.
+POL-FIN-002 (Viajes de trabajo) se retira el 1 de enero de 2027 y no forma parte de
+`v2`. Sus normas están ahora en POL-FIN-001, sección 8. El código no se reutiliza
+nunca.

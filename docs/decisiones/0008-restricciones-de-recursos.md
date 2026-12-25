@@ -1,52 +1,56 @@
-# ADR 0008 — Resource and environment constraints
+# ADR 0008 — Restricciones de recursos y de entorno
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-Constraints come from reality (money, time, hardware) and rule out technology
-options before they are compared. Known hardware: Intel i7-4770 (2013), 16 GB
-RAM, NVIDIA GTX 650 with 2 GB, too old for running AI models, so any local
-model would run on the CPU only. A small local model on this CPU generates a
-few words per second; with the per-sentence verification of ADR 0005, a full
-answer could take tens of seconds or more.
+Las restricciones vienen de la realidad (dinero, tiempo, hardware) y descartan
+opciones tecnológicas antes de compararlas. Hardware conocido: Intel i7-4770
+(2013), 16 GB de RAM, NVIDIA GTX 650 con 2 GB, demasiado antigua para ejecutar
+modelos de IA, así que cualquier modelo local se ejecutaría solo en la CPU. Un
+modelo local pequeño en esta CPU genera unas pocas palabras por segundo; con la
+verificación por frase de la ADR 0005, una respuesta completa podría tardar
+decenas de segundos o más.
 
-## Alternatives considered
+## Alternativas consideradas
 
-- **Budget:** zero (local models or free tiers) / up to ~5 €/month / up to
-  ~20 €/month.
-- **Data leaving the machine:** never (design as a real company would) /
-  allowed because the data is simulated / allowed, but the external service
-  must be swappable for a local one.
-- **Where it runs:** owner's PC only / PC plus online demo / PC now, online
-  demo decided later.
-- **Time available:** a few hours per week / about 10 h per week / high
-  dedication with a deadline.
+- **Presupuesto:** cero (modelos locales o niveles gratuitos) / hasta ~5 €/mes /
+  hasta ~20 €/mes.
+- **Datos que salen de la máquina:** nunca (diseñar como lo haría una empresa
+  real) / permitido porque los datos son simulados / permitido, pero el servicio
+  externo debe poder sustituirse por uno local.
+- **Dónde se ejecuta:** solo en el PC del responsable del proyecto / PC más
+  demostración en línea / PC ahora, y la demostración en línea se decide más
+  adelante.
+- **Tiempo disponible:** unas pocas horas por semana / unas 10 h por semana /
+  dedicación alta con fecha límite.
 
-## Decision
+## Decisión
 
-- **Budget: up to about 5 € per month** for external services.
-- **External services are allowed but must be swappable**: policies and
-  questions may be sent to an external AI service, but the system must be able
-  to switch to a local model without being rewritten. In a real company with
-  real HR data, the local option would be the default.
-- **It runs on the owner's PC.** It is designed so that an online demo is
-  possible; whether to publish one is decided once the assistant works.
-- **Time: about 20 hours per week.** (Amended on 2026-12-18; first recorded as
-  a few hours per week.)
+- **Presupuesto: hasta unos 5 € al mes** para servicios externos.
+- **Se permiten servicios externos, pero deben poder sustituirse**: las políticas
+  y las preguntas pueden enviarse a un servicio de IA externo, pero el sistema
+  debe poder pasar a un modelo local sin reescribirse. En una empresa real con
+  datos reales de RR. HH., la opción local sería la predeterminada.
+- **Se ejecuta en el PC del responsable del proyecto.** Se diseña de forma que
+  sea posible una demostración en línea; si se publica una se decide cuando el
+  asistente funcione.
+- **Tiempo: unas 20 horas por semana.** (Enmendada el 2026-12-18; registrado
+  inicialmente como unas pocas horas por semana).
 
-## Consequences
+## Consecuencias
 
-- The CPU is no longer the bottleneck for generation: heavy model work can use
-  an inexpensive external service, and local models remain an option to
-  compare against.
-- Spending must be observable and capped so it stays within ~5 €/month (and
-  so a future public demo cannot exhaust it).
-- A swappable model layer is a design requirement, not an optimisation.
-- With about 20 hours per week, the scope decided in phase 0 is feasible
-  within a few months; the delivery strategy (ADR 0010) decides how it is
-  sequenced.
-- Being hosted only locally for now, no hosting costs apply; an online demo
-  would add security and cost-control requirements.
+- La CPU deja de ser el cuello de botella para la generación: el trabajo pesado
+  de los modelos puede usar un servicio externo barato, y los modelos locales
+  siguen siendo una opción con la que comparar.
+- El gasto debe poder observarse y tener un tope para que se mantenga dentro de
+  ~5 €/mes (y para que una futura demostración pública no pueda agotarlo).
+- Una capa de modelos sustituible es un requisito de diseño, no una
+  optimización.
+- Con unas 20 horas por semana, el alcance decidido en la fase 0 es viable en
+  unos pocos meses; la estrategia de entrega (ADR 0010) decide cómo se
+  secuencia.
+- Al alojarse por ahora solo en local, no hay costes de alojamiento; una
+  demostración en línea añadiría requisitos de seguridad y de control de costes.

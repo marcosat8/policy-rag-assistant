@@ -1,43 +1,46 @@
-# ADR 0021 — Where the generated PDF and Word files live
+# ADR 0021 — Dónde residen los ficheros PDF y Word generados
 
-- Status: Accepted
-- Date: 2026-12-25
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-25
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-The document generator (ADR 0020) turns the Markdown sources in `policies/`
-into PDF and Word files. ADR 0020 left open where those files are written.
+El generador de documentos (ADR 0020) convierte las fuentes Markdown de
+`policies/` en ficheros PDF y Word. La ADR 0020 dejó pendiente dónde se escriben
+esos ficheros.
 
-Generating and publishing are two different steps:
+Generar y publicar son dos pasos distintos:
 
-- **Generating** produces every file at once, base and `v2`, because both
-  texts already exist in `policies/base/` and `policies/v2/`.
-- **Publishing** places files in the simulated repository the assistant
-  ingests (ADR 0012). That repository starts with the base set and later
-  switches to `v2` (ADR 0017), so it shows only one version at a time.
+- **Generar** produce todos los ficheros a la vez, base y `v2`, porque ambos
+  textos ya existen en `policies/base/` y `policies/v2/`.
+- **Publicar** coloca los ficheros en el repositorio simulado que ingiere el
+  asistente (ADR 0012). Ese repositorio empieza con el conjunto base y después
+  pasa a `v2` (ADR 0017), así que solo muestra una versión cada vez.
 
-The generator output therefore cannot be the simulated repository itself.
+Por tanto, la salida del generador no puede ser el propio repositorio simulado.
 
-## Decision
+## Decisión
 
-The generator writes its output to a build directory, separated by version:
+El generador escribe su salida en un directorio de compilación, separada por
+versión:
 
 - `build/policies/base/`
 - `build/policies/v2/`
 
-`build/` is ignored by Git: its content is regenerated with one command from
-`policies/`, which stays the single source of truth.
+Git ignora `build/`: su contenido se regenera con un solo comando a partir de
+`policies/`, que sigue siendo la única fuente de verdad.
 
-The simulated repository is fed from `build/policies/`, publishing the
-version each scenario needs. How it does that is decided with the simulated
-repository, not here.
+El repositorio simulado se alimenta de `build/policies/`, publicando la versión
+que necesita cada escenario. Cómo lo hace se decide junto con el repositorio
+simulado, no aquí.
 
-## Consequences
+## Consecuencias
 
-- Generated files are never committed; anyone who needs them runs the
-  generator.
-- The generator can be built and checked (tables, header and footer,
-  POL-OPS-001 §5 page break) before the simulated repository exists.
-- Switching the simulated repository from base to `v2` is a publishing step
-  that copies from `build/policies/v2/`; it never regenerates files.
+- Los ficheros generados nunca se incluyen en los commits; quien los necesite
+  ejecuta el generador.
+- El generador puede construirse y comprobarse (tablas, cabecera y pie de
+  página, salto de página de POL-OPS-001 §5) antes de que exista el repositorio
+  simulado.
+- Pasar el repositorio simulado de base a `v2` es un paso de publicación que
+  copia desde `build/policies/v2/`; nunca regenera ficheros.

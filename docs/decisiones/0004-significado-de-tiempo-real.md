@@ -1,61 +1,70 @@
-# ADR 0004 — What "real time" means
+# ADR 0004 — Qué significa «tiempo real»
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
-- Amended: 2026-12-20 — vacation example adapted to Spain (ADR 0019); first
-  recorded as 14 to 15 days.
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
+- Enmendada: 2026-12-20 — ejemplo de las vacaciones adaptado a España (ADR 0019);
+  registrado inicialmente como de 14 a 15 días.
 
-## Context
+## Contexto
 
-The project goal says the assistant "answers in real time". That phrase covers
-two independent properties that are designed differently:
+El objetivo del proyecto dice que el asistente «responde en tiempo real». Esa
+expresión abarca dos propiedades independientes que se diseñan de forma
+distinta:
 
-1. **Data freshness** — how long until a policy change in the document
-   repository is reflected in answers (e.g. vacation days going from 22 to 23 working days
-   in a new version of the documents, the `v2` scenario).
-2. **Response speed** — how long an employee waits between asking and reading
-   the answer.
+1. **Actualidad de los datos** — cuánto tarda un cambio de una política en el
+   repositorio de documentos en reflejarse en las respuestas (p. ej., que los
+   días de vacaciones pasen de 22 a 23 días laborables en una nueva versión de
+   los documentos, el escenario `v2`).
+2. **Velocidad de respuesta** — cuánto espera un empleado entre preguntar y leer
+   la respuesta.
 
-Company policies change rarely (a few times a year), but answering from an
-outdated policy is costly because employees act on it.
+Las políticas de la empresa cambian pocas veces (unas cuantas veces al año),
+pero responder a partir de una política desactualizada sale caro, porque los
+empleados actúan según ella.
 
-## Alternatives considered
+## Alternativas consideradas
 
-Freshness:
+Actualidad:
 
-- **Instant (query the repository on every question)** — always current, but
-  slow, depends on the repository being available, and hard to search every
-  document at question time.
-- **Minutes (check for changes every few minutes)** — near-live; requires
-  efficient change detection.
-- **Daily, plus manual trigger** — up to 24 h delay; simple; the date of the
-  data can be shown to the user.
-- **Manual only** — simplest, but goes stale if nobody remembers to update.
+- **Instantánea (consultar el repositorio en cada pregunta)** — siempre al día,
+  pero lenta, depende de que el repositorio esté disponible y es difícil buscar
+  en todos los documentos en el momento de la pregunta.
+- **Minutos (comprobar si hay cambios cada pocos minutos)** — casi en directo;
+  requiere una detección de cambios eficiente.
+- **Diaria, más activación manual** — hasta 24 h de retraso; sencilla; se puede
+  mostrar al usuario la fecha de los datos.
+- **Solo manual** — la más sencilla, pero se queda desactualizada si nadie se
+  acuerda de actualizar.
 
-Response speed:
+Velocidad de respuesta:
 
-- **Progressive text** — words appear as they are generated; the first one in
-  seconds even if the full answer takes longer.
-- **Full answer in under ~5 s** — demands a very fast model or an external API.
-- **Up to ~30 s** — noticeable wait; leaves room to check the answer first.
-- **Minutes** — ticket-like experience, not a chat.
+- **Texto progresivo** — las palabras aparecen a medida que se generan; la
+  primera, en segundos, aunque la respuesta completa tarde más.
+- **Respuesta completa en menos de ~5 s** — exige un modelo muy rápido o una API
+  externa.
+- **Hasta ~30 s** — espera apreciable; deja margen para comprobar antes la
+  respuesta.
+- **Minutos** — experiencia de tique de soporte, no de chat.
 
-## Decision
+## Decisión
 
-- **Freshness: daily update plus a manual trigger.** The repository is
-  checked once a day for changed documents, an administrator can force an
-  update at any time, and every answer shows when its data was last updated.
-- **Response speed: progressive text.** The answer is shown as it is generated,
-  with the first words appearing within seconds.
+- **Actualidad: actualización diaria más activación manual.** Una vez al día se
+  revisa el repositorio en busca de documentos modificados, un administrador
+  puede forzar una actualización en cualquier momento y cada respuesta muestra
+  cuándo se actualizaron sus datos por última vez.
+- **Velocidad de respuesta: texto progresivo.** La respuesta se muestra a medida
+  que se genera, y las primeras palabras aparecen en cuestión de segundos.
 
-## Consequences
+## Consecuencias
 
-- Answers may be up to 24 h behind the repository; showing the data date makes
-  that delay visible instead of hidden.
-- Two ways of starting an update are needed: a daily schedule and a manual
-  action restricted to administrators (who an administrator is becomes part of
-  the access-control decision from ADR 0002).
-- Progressive text shapes the interface: the answer must be displayable before
-  it is complete. How this combines with anti-hallucination checks (which may
-  need the full answer) is part of the anti-hallucination decision.
+- Las respuestas pueden ir hasta 24 h por detrás del repositorio; mostrar la
+  fecha de los datos hace visible ese retraso en lugar de ocultarlo.
+- Hacen falta dos formas de iniciar una actualización: una programación diaria y
+  una acción manual restringida a los administradores (quién es administrador
+  pasa a formar parte de la decisión de control de acceso derivada de la
+  ADR 0002).
+- El texto progresivo condiciona la interfaz: la respuesta debe poder mostrarse
+  antes de estar completa. Cómo se combina esto con las comprobaciones
+  anti-alucinación (que pueden necesitar la respuesta completa) forma parte de la
+  decisión sobre anti-alucinación.

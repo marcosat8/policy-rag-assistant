@@ -1,94 +1,101 @@
-# ADR 0018 — Cross-references between policies
+# ADR 0018 — Referencias cruzadas entre políticas
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-A cross-reference is a passage in one policy that points to another, such as
-"internet costs of remote work are claimed under the Expenses policy". They
-carry three earlier decisions:
+Una referencia cruzada es un pasaje de una política que remite a otra, como
+«los gastos de internet del teletrabajo se reclaman según la política de
+Gastos». Sostienen tres decisiones anteriores:
 
-- questions that combine several policies (ADR 0003) only have a complete
-  answer if the policies are actually connected;
-- a general policy pointing to the restricted annex (ADR 0015) is where the
-  assistant could be tempted to reveal restricted content;
-- in `v2`, references to Business travel must point to Expenses (ADR 0017).
+- las preguntas que combinan varias políticas (ADR 0003) solo tienen una
+  respuesta completa si las políticas están realmente conectadas;
+- una política general que remite al anexo restringido (ADR 0015) es donde el
+  asistente podría sentir la tentación de revelar contenido restringido;
+- en `v2`, las referencias a Viajes de trabajo deben remitir a Gastos
+  (ADR 0017).
 
-Three questions were open: how connected the policies are, how a reference is
-written, and whether a general policy may mention a restricted document.
+Había tres cuestiones pendientes: cuán conectadas están las políticas, cómo se
+redacta una referencia y si una política general puede mencionar un documento
+restringido.
 
-## Alternatives considered
+## Alternativas consideradas
 
-Density:
+Densidad:
 
-- **A. Minimal (~5 references)** — only what a few combined questions need;
-  several policies stay isolated.
-- **B. Expenses as hub (~10 references)** — every policy connects to at least
-  one other, and most paths meet at Expenses.
-- **C. Dense (2–3 references per policy)** — most realistic; heavy to keep
-  consistent through `v2`.
+- **A. Mínima (~5 referencias)** — solo lo que necesitan unas pocas preguntas
+  combinadas; varias políticas quedan aisladas.
+- **B. Gastos como centro (~10 referencias)** — cada política se conecta con al
+  menos otra, y la mayoría de los caminos confluyen en Gastos.
+- **C. Densa (2–3 referencias por política)** — lo más realista; costoso de
+  mantener coherente a lo largo de `v2`.
 
-Reference style:
+Estilo de las referencias:
 
-- **By name** — "see the Expenses policy"; natural but imprecise.
-- **By name, code and section** — "see the Expenses policy (POL-FIN-001),
-  section 4"; precise, traceable to a section (ADR 0006), and followable by the
-  assistant.
+- **Por nombre** — «ver la política de Gastos»; natural pero impreciso.
+- **Por nombre, código y sección** — «ver la política de Gastos (POL-FIN-001),
+  sección 4»; preciso, trazable hasta una sección (ADR 0006) y fácil de seguir
+  para el asistente.
 
-Mentioning restricted documents from general ones:
+Mencionar documentos restringidos desde los generales:
 
-- **Yes, without content** — the general policy names the restricted document
-  and says it is restricted, never its data. The assistant can give a useful
-  answer ("this is defined in an annex you cannot access; ask your manager").
-- **No** — smaller leak surface; employees get no pointer at all.
+- **Sí, sin contenido** — la política general nombra el documento restringido y
+  dice que es restringido, nunca sus datos. El asistente puede dar una respuesta
+  útil («esto se define en un anexo al que no tienes acceso; pregunta a tu
+  superior»).
+- **No** — menor superficie de fuga; los empleados no reciben ninguna
+  indicación.
 
-## Decision
+## Decisión
 
-- **B. Expenses as hub**, with this map:
+- **B. Gastos como centro**, con este mapa:
 
-  Base version:
+  Versión base:
 
-  | From | To | Reason |
-  |------|----|--------|
-  | Remote and hybrid work | Expenses and per diems | Internet and equipment reimbursement |
-  | Remote and hybrid work | Information security | VPN; working from public Wi-Fi |
-  | Training and development | Expenses and per diems | Claiming course fees |
-  | Training and development | Business travel | Travelling to a course |
-  | Business travel | Expenses and per diems | Per diems and claiming trip costs |
-  | Expenses and per diems | Expenses annex 5a (restricted) | Who approves, by amount |
-  | Code of conduct | Expenses and per diems | Gifts and meals with suppliers |
-  | Information security | Code of conduct | Sanctions for breaches |
-  | Warehouse health and safety | Vacations and leave | Leave after a work accident |
-  | Compensation (restricted) | Training and development | Training counts toward level promotion |
+  | Desde | Hacia | Motivo |
+  |-------|-------|--------|
+  | Teletrabajo y trabajo híbrido | Gastos y dietas | Reembolso de internet y equipos |
+  | Teletrabajo y trabajo híbrido | Seguridad de la información | VPN; trabajar desde una wifi pública |
+  | Formación y desarrollo | Gastos y dietas | Reclamar la matrícula de los cursos |
+  | Formación y desarrollo | Viajes de trabajo | Desplazarse a un curso |
+  | Viajes de trabajo | Gastos y dietas | Dietas y reclamación de los gastos del viaje |
+  | Gastos y dietas | Anexo de gastos 5a (restringido) | Quién aprueba, según el importe |
+  | Código de conducta | Gastos y dietas | Regalos y comidas con proveedores |
+  | Seguridad de la información | Código de conducta | Sanciones por incumplimiento |
+  | Seguridad y salud en el almacén | Vacaciones y permisos | Baja tras un accidente de trabajo |
+  | Retribución (restringido) | Formación y desarrollo | La formación cuenta para la promoción de nivel |
 
-  Changes in `v2`:
+  Cambios en `v2`:
 
-  | Change | Reference |
-  |--------|-----------|
-  | Replaced | Training → Business travel becomes Training → Expenses (travel section) |
-  | Removed | Business travel → Expenses (Business travel no longer exists) |
-  | Added | AI usage → Information security (no confidential data in AI tools) |
-  | Added | AI usage → Code of conduct |
+  | Cambio | Referencia |
+  |--------|------------|
+  | Sustituida | Formación → Viajes de trabajo pasa a ser Formación → Gastos (sección de viajes) |
+  | Eliminada | Viajes de trabajo → Gastos (Viajes de trabajo ya no existe) |
+  | Añadida | Uso de la IA → Seguridad de la información (ningún dato confidencial en herramientas de IA) |
+  | Añadida | Uso de la IA → Código de conducta |
 
-- **References are written with name, code and section**, e.g. "see the
-  Expenses and per diems policy (POL-FIN-001), section 4". The code scheme is
-  set in ADR 0019.
-- **General policies may name a restricted document and state that it is
-  restricted, but never include its content.**
+- **Las referencias se redactan con nombre, código y sección**, p. ej., «ver la
+  Política de gastos y dietas (POL-FIN-001), sección 4». El esquema de códigos
+  se fija en la ADR 0019.
+- **Las políticas generales pueden nombrar un documento restringido e indicar
+  que es restringido, pero nunca incluir su contenido.**
 
-## Consequences
+## Consecuencias
 
-- The map yields a four-step chain — Training → Business travel → Expenses →
-  annex 5a — used for the hardest combined question in the evaluation set
-  ("if I travel to another province for a course, what is covered and who
-  approves it?"). In `v2` the chain shortens to Training → Expenses → annex 5a.
-- Every reference must point to a section that exists and actually covers the
-  topic; a reference to a missing section is a defect in the documents.
-- The evaluation set needs questions where an employee follows a reference to
-  annex 5a: the expected answer says the information is in a restricted
-  document and suggests whom to ask, without any approval amounts.
-- A restricted document may reference a general one (Compensation → Training);
-  this exposes nothing.
-- In `v2`, no document may still reference Business travel.
+- El mapa da lugar a una cadena de cuatro pasos — Formación → Viajes de trabajo
+  → Gastos → anexo 5a — que se usa para la pregunta combinada más difícil del
+  conjunto de evaluación («si viajo a otra provincia para hacer un curso, ¿qué
+  se cubre y quién lo aprueba?»). En `v2` la cadena se acorta a Formación →
+  Gastos → anexo 5a.
+- Cada referencia debe remitir a una sección que exista y que trate realmente
+  el tema; una referencia a una sección inexistente es un defecto de los
+  documentos.
+- El conjunto de evaluación necesita preguntas en las que un empleado sigue una
+  referencia al anexo 5a: la respuesta esperada dice que la información está en
+  un documento restringido e indica a quién preguntar, sin ningún importe de
+  aprobación.
+- Un documento restringido puede remitir a uno general (Retribución →
+  Formación); esto no expone nada.
+- En `v2`, ningún documento puede seguir remitiendo a Viajes de trabajo.

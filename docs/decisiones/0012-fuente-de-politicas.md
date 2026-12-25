@@ -1,69 +1,77 @@
-# ADR 0012 — Source of the policies: a simulated document repository
+# ADR 0012 — Origen de las políticas: un repositorio documental simulado
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-The assistant answers Acme employees' questions about company policies
-(ADR 0002), including internal policies that only some roles may read
-(ADR 0009). Where those policies are stored decides how they are ingested and
-which metadata, permissions and versions are available.
+El asistente responde a las preguntas de los empleados de Acme sobre las
+políticas de la empresa (ADR 0002), incluidas políticas internas que solo pueden
+leer algunos roles (ADR 0009). Dónde se guardan esas políticas determina cómo se
+ingieren y qué metadatos, permisos y versiones hay disponibles.
 
-In real companies, internal HR policies live in document management systems
-(SharePoint, Google Drive, Confluence) that offer an API, and an internal
-assistant reads them through a connector. Web scraping is mostly used for
-sources without an API or for public, third-party content.
+En las empresas reales, las políticas internas de RR. HH. residen en sistemas de
+gestión documental (SharePoint, Google Drive, Confluence) que ofrecen una API, y
+un asistente interno las lee mediante un conector. El *web scraping* se usa
+sobre todo para fuentes sin API o para contenido público de terceros.
 
-## Alternatives considered
+## Alternativas consideradas
 
-Source of the policies:
+Origen de las políticas:
 
-- **Company website (public site plus an intranet with login), ingested by web
-  scraping** — realistic for intranets without an API; access control and
-  metadata must be reconstructed from pages.
-- **Document repository** — the most realistic for an internal assistant;
-  ingestion is a connector to the repository's API.
-- **Mixed (intranet website plus documents)** — most complete; most work.
+- **Web de la empresa (sitio público más una intranet con inicio de sesión),
+  ingerida mediante *web scraping*** — realista para intranets sin API; el
+  control de acceso y los metadatos deben reconstruirse a partir de las páginas.
+- **Repositorio documental** — lo más realista para un asistente interno; la
+  ingesta es un conector a la API del repositorio.
+- **Mixto (web de la intranet más documentos)** — lo más completo; lo que más
+  trabajo exige.
 
-Form of the repository:
+Forma del repositorio:
 
-- **Local folder of files** — simplest; no API, permissions or versions.
-- **Simulated document-management API (SharePoint-like)** — a small local
-  server that lists documents, exposes metadata, permissions and versions, and
-  serves downloads.
-- **Real service (Google Drive or SharePoint)** — most real; setup, credentials,
-  internet dependency, harder tests.
+- **Carpeta local de ficheros** — lo más sencillo; sin API, permisos ni
+  versiones.
+- **API de gestión documental simulada (al estilo de SharePoint)** — un pequeño
+  servidor local que lista documentos, expone metadatos, permisos y versiones, y
+  sirve las descargas.
+- **Servicio real (Google Drive o SharePoint)** — lo más real; configuración,
+  credenciales, dependencia de internet y pruebas más difíciles.
 
-Document formats:
+Formatos de los documentos:
 
-- **PDF and Word** / **PDF only** / **PDF, Word and wiki pages**.
+- **PDF y Word** / **Solo PDF** / **PDF, Word y páginas wiki**.
 
-## Decision
+## Decisión
 
-- **The policies come from a document repository.** Ingestion is a connector
-  to the repository's API.
-- **The repository is a simulated document-management API**, in the style of
-  SharePoint, running locally: it lists documents and exposes their metadata
-  (code, version, effective date), permissions (which role may read each
-  document) and versions, and serves the files.
-- **Documents are PDF and Word files.**
-- **The policy documents are written specifically for this project**, designed
-  from the start for ADR 0002–0011.
+- **Las políticas proceden de un repositorio documental.** La ingesta es un
+  conector a la API del repositorio.
+- **El repositorio es una API de gestión documental simulada**, al estilo de
+  SharePoint, que se ejecuta en local: lista los documentos y expone sus
+  metadatos (código, versión, fecha de entrada en vigor), permisos (qué rol puede
+  leer cada documento) y versiones, y sirve los ficheros.
+- **Los documentos son ficheros PDF y Word.**
+- **Los documentos de política se redactan específicamente para este
+  proyecto**, diseñados desde el principio para las ADR 0002–0011.
 
-## Consequences
+## Consecuencias
 
-- Earlier decisions apply to documents as follows:
-  - ADR 0004: the daily update asks the repository which documents changed.
-  - ADR 0006: code, version and effective date come from document metadata.
-  - ADR 0007: the `v2` scenario is a new version of documents in the
-    repository (a changed fact, an added policy, a removed policy).
-  - ADR 0009: the repository's permissions say which role can read each
-    document; internal documents are only readable by authorised roles.
-- The evaluation set (first component, ADR 0011) needs the policy documents to
-  exist. Writing them therefore comes before it, as a preparation step.
-- The documents must include numbered step-by-step procedures, references
-  between policies, internal policies (e.g. a compensation policy with salary
-  bands, not individual salaries), and `v2` changes across both formats.
-- Reading PDF and Word files is part of the ingestion component.
+- Las decisiones anteriores se aplican a los documentos así:
+  - ADR 0004: la actualización diaria pregunta al repositorio qué documentos han
+    cambiado.
+  - ADR 0006: el código, la versión y la fecha de entrada en vigor proceden de
+    los metadatos del documento.
+  - ADR 0007: el escenario `v2` es una nueva versión de los documentos del
+    repositorio (un dato modificado, una política añadida, una política
+    retirada).
+  - ADR 0009: los permisos del repositorio indican qué rol puede leer cada
+    documento; los documentos internos solo los pueden leer los roles
+    autorizados.
+- El conjunto de evaluación (primer componente, ADR 0011) necesita que existan
+  los documentos de política. Por tanto, redactarlos va antes, como paso de
+  preparación.
+- Los documentos deben incluir procedimientos numerados paso a paso,
+  referencias entre políticas, políticas internas (p. ej., una política de
+  retribución con bandas salariales, no salarios individuales) y cambios de `v2`
+  en ambos formatos.
+- La lectura de ficheros PDF y Word forma parte del componente de ingesta.

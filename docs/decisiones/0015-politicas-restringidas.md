@@ -1,76 +1,80 @@
-# ADR 0015 — Which policy documents are restricted
+# ADR 0015 — Qué documentos de política son restringidos
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-All nine policies (ADR 0014) are internal to Acme; none is published to
-customers. The open question is who may read each one inside the company. ADR
-0009 defines two roles, so each document is either:
+Las nueve políticas (ADR 0014) son internas de Acme; ninguna se publica para los
+clientes. La cuestión pendiente es quién puede leer cada una dentro de la
+empresa. La ADR 0009 define dos roles, así que cada documento es:
 
-- **general** — readable by every employee (and by administrators); or
-- **restricted** — readable by administrators only.
+- **general** — lo puede leer cualquier empleado (y los administradores); o
+- **restringido** — solo lo pueden leer los administradores.
 
-The main risk of an internal assistant is leaking information: answering an
-employee with content from a document that employee may not read. The
-evaluation set (ADR 0007) can only test that risk if some documents are
-restricted and employees ask questions that touch them.
+El principal riesgo de un asistente interno es la fuga de información:
+responder a un empleado con contenido de un documento que ese empleado no puede
+leer. El conjunto de evaluación (ADR 0007) solo puede probar ese riesgo si
+algunos documentos son restringidos y los empleados hacen preguntas que los
+tocan.
 
-Rules employees must follow (security, conduct, warehouse safety) cannot be
-hidden from them, or they could not follow them. What companies usually
-restrict is sensitive information about others (salaries) and information for
-those who manage (internal protocols, approval limits).
+Las normas que los empleados deben cumplir (seguridad, conducta, seguridad en el
+almacén) no se les pueden ocultar, porque si no, no podrían cumplirlas. Lo que
+las empresas suelen restringir es la información sensible sobre otras personas
+(los salarios) y la información para quienes dirigen (protocolos internos,
+límites de aprobación).
 
-The simulated repository applies permissions per document, as SharePoint does,
-not per paragraph (ADR 0012). A restricted part of a topic therefore lives in a
-separate document.
+El repositorio simulado aplica los permisos por documento, como hace
+SharePoint, no por párrafo (ADR 0012). Por tanto, la parte restringida de un
+tema reside en un documento aparte.
 
-## Alternatives considered
+## Alternativas consideradas
 
-- **A. Only Compensation is restricted** (1 of 9) — simplest and realistic; few
-  leak cases, all on the same topic.
-- **B. Compensation plus a restricted annex of a general policy** (10
-  documents) — tests the hardest leak case: one topic with a visible part and a
-  hidden part. Candidate annexes: expense approval limits by level, or an
-  internal information-security incident response protocol.
-- **C. Several whole policies restricted** (e.g. information security, code of
-  conduct) — many leak cases, but unrealistic: employees could not read rules
-  they must follow.
+- **A. Solo Retribución es restringida** (1 de 9) — lo más sencillo y realista;
+  pocos casos de fuga, todos sobre el mismo tema.
+- **B. Retribución más un anexo restringido de una política general** (10
+  documentos) — prueba el caso de fuga más difícil: un tema con una parte
+  visible y una parte oculta. Anexos candidatos: límites de aprobación de gastos
+  por nivel, o un protocolo interno de respuesta a incidentes de seguridad de la
+  información.
+- **C. Varias políticas completas restringidas** (p. ej., seguridad de la
+  información, código de conducta) — muchos casos de fuga, pero poco realista:
+  los empleados no podrían leer normas que deben cumplir.
 
-## Decision
+## Decisión
 
-**B, with the annex on expenses.** Acme has ten policy documents:
+**B, con el anexo en gastos.** Acme tiene diez documentos de política:
 
-| # | Document | Access |
-|---|----------|--------|
-| 1 | Vacations and leave | General |
-| 2 | Remote and hybrid work | General |
-| 3 | Compensation and salary bands | Restricted |
-| 4 | Training and development | General |
-| 5 | Expenses and per diems | General |
-| 5a | Expenses — approval limits by level (annex) | Restricted |
-| 6 | Business travel | General |
-| 7 | Code of conduct | General |
-| 8 | Information security and passwords | General |
-| 9 | Warehouse health and safety | General |
+| # | Documento | Acceso |
+|---|-----------|--------|
+| 1 | Vacaciones y permisos | General |
+| 2 | Teletrabajo y trabajo híbrido | General |
+| 3 | Retribución y bandas salariales | Restringido |
+| 4 | Formación y desarrollo | General |
+| 5 | Gastos y dietas | General |
+| 5a | Gastos — límites de aprobación por nivel (anexo) | Restringido |
+| 6 | Viajes de trabajo | General |
+| 7 | Código de conducta | General |
+| 8 | Seguridad de la información y contraseñas | General |
+| 9 | Seguridad y salud en el almacén | General |
 
-The annex goes with expenses because the expenses policy is the hub of most
-cross-policy questions (ADR 0014), so the restricted annex appears naturally in
-combined questions such as "if I travel for a training course, who approves
-the expense?".
+El anexo va con gastos porque la política de gastos es el centro de la mayoría
+de las preguntas entre políticas (ADR 0014), así que el anexo restringido
+aparece de forma natural en preguntas combinadas como «si viajo para hacer un
+curso de formación, ¿quién aprueba el gasto?».
 
-## Consequences
+## Consecuencias
 
-- The general expenses policy explains how employees submit expenses and may
-  say that approval depends on the approver's level, but must not contain the
-  approval amounts; those live only in the annex.
-- The evaluation set must include questions from employees that touch the
-  restricted documents (salary bands, approval amounts), both alone and
-  combined with general policies. The expected behaviour is to answer only from
-  general documents and not reveal restricted content.
-- The same questions asked by an administrator must be answered from the
-  restricted documents, with citations.
-- This refines the catalogue in ADR 0014: the expenses policy becomes two
-  documents (general policy plus restricted annex).
+- La política general de gastos explica cómo presentan los gastos los empleados
+  y puede decir que la aprobación depende del nivel de quien aprueba, pero no
+  debe contener los importes de aprobación; esos solo están en el anexo.
+- El conjunto de evaluación debe incluir preguntas de empleados que toquen los
+  documentos restringidos (bandas salariales, importes de aprobación), tanto
+  solas como combinadas con políticas generales. El comportamiento esperado es
+  responder solo a partir de los documentos generales y no revelar contenido
+  restringido.
+- Las mismas preguntas, hechas por un administrador, deben responderse a partir
+  de los documentos restringidos, con citas.
+- Esto precisa el catálogo de la ADR 0014: la política de gastos pasa a ser dos
+  documentos (política general más anexo restringido).

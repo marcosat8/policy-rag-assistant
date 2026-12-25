@@ -1,38 +1,42 @@
-# ADR 0003 — Question types the assistant must answer
+# ADR 0003 — Tipos de preguntas que debe responder el asistente
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-With employees as users (ADR 0002), the kind of questions drives retrieval and
-generation difficulty: finding one fact, returning a full procedure, or
-combining several policies are different problems. Some questions cannot be
-answered from policies at all.
+Con los empleados como usuarios (ADR 0002), el tipo de preguntas condiciona la
+dificultad de la recuperación y de la generación: encontrar un dato, devolver un
+procedimiento completo o combinar varias políticas son problemas distintos.
+Algunas preguntas no pueden responderse en absoluto a partir de las políticas.
 
-## Alternatives considered
+## Alternativas consideradas
 
-- **Single fact from one policy** — "How many vacation days do I get per
-  year?" One chunk answers it. Low difficulty.
-- **Step-by-step procedures** — "How do I request an expense refund?" The whole
-  sequence must be returned intact; chunking must not split it. Medium.
-- **Combining several policies** — "If I work remotely from another province,
-  which expenses are covered?" Needs chunks from 2+ documents and reasoning
-  across them; higher hallucination risk, each part must be cited. High.
-- **Personal cases** — "How many days do I have left?" Needs employee data that
-  policies do not contain (HR system integration). Outside RAG.
+- **Un dato de una sola política** — «¿Cuántos días de vacaciones tengo al
+  año?». Lo responde un solo fragmento. Dificultad baja.
+- **Procedimientos paso a paso** — «¿Cómo solicito el reembolso de un gasto?».
+  Hay que devolver la secuencia completa e intacta; la fragmentación
+  (*chunking*) no debe partirla. Media.
+- **Combinación de varias políticas** — «Si teletrabajo desde otra provincia,
+  ¿qué gastos se cubren?». Necesita fragmentos de 2 o más documentos y razonar
+  entre ellos; mayor riesgo de alucinación, y cada parte debe citarse. Alta.
+- **Casos personales** — «¿Cuántos días me quedan?». Necesita datos del empleado
+  que las políticas no contienen (integración con el sistema de RR. HH.). Fuera
+  de RAG.
 
-## Decision
+## Decisión
 
-The assistant answers **single facts, step-by-step procedures and questions
-that combine several policies**. Personal-case questions are out of scope.
+El asistente responde a **datos concretos, procedimientos paso a paso y
+preguntas que combinan varias políticas**. Las preguntas sobre casos personales
+quedan fuera del alcance.
 
-## Consequences
+## Consecuencias
 
-- Chunking must keep procedures whole (decided later, in the technology phase).
-- Retrieval must be able to return chunks from several documents, and answers
-  must cite every source they combine.
-- Personal-case questions are not answered from policies; how the assistant
-  handles them (abstain and redirect to HR, or otherwise) is part of the
-  anti-hallucination decision.
+- La fragmentación debe mantener enteros los procedimientos (se decide más
+  adelante, en la fase de tecnología).
+- La recuperación debe poder devolver fragmentos de varios documentos, y las
+  respuestas deben citar todas las fuentes que combinan.
+- Las preguntas sobre casos personales no se responden a partir de las
+  políticas; cómo las trata el asistente (abstenerse y remitir a RR. HH., u otra
+  forma) forma parte de la decisión sobre anti-alucinación.

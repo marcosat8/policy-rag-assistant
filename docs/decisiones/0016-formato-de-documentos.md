@@ -1,82 +1,85 @@
-# ADR 0016 — Format of each policy document
+# ADR 0016 — Formato de cada documento de política
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-Policy documents are PDF and Word files (ADR 0012), and reading both formats
-is part of the ingestion component. The ten documents are fixed by ADR 0014 and
-ADR 0015.
+Los documentos de política son ficheros PDF y Word (ADR 0012), y la lectura de
+ambos formatos forma parte del componente de ingesta. Los diez documentos los
+fijan la ADR 0014 y la ADR 0015.
 
-The two formats are not equally easy to read by a program:
+Los dos formatos no son igual de fáciles de leer para un programa:
 
-- **Word (.docx)** stores structure explicitly: headings, numbered lists and
-  tables are marked as such.
-- **PDF** stores mostly where each character sits on the page. Headings, lists
-  and tables must be reconstructed; tables can come out as mixed text, page
-  breaks can split a procedure, and headers and footers can leak into the body.
+- **Word (.docx)** guarda la estructura de forma explícita: los títulos, las
+  listas numeradas y las tablas están marcados como tales.
+- **PDF** guarda sobre todo dónde se sitúa cada carácter en la página. Los
+  títulos, las listas y las tablas deben reconstruirse; las tablas pueden salir
+  como texto mezclado, los saltos de página pueden partir un procedimiento y las
+  cabeceras y los pies de página pueden colarse en el cuerpo.
 
-Every hard case (tables, numbered procedures, restricted documents) must appear
-in both formats; otherwise a reading defect in one format is never exercised by
-the evaluation set (ADR 0007).
+Todos los casos difíciles (tablas, procedimientos numerados, documentos
+restringidos) deben aparecer en ambos formatos; si no, el conjunto de evaluación
+(ADR 0007) nunca pone a prueba un defecto de lectura de uno de los formatos.
 
-## Alternatives considered
+## Alternativas consideradas
 
-Distribution of formats:
+Reparto de formatos:
 
-- **A. By the nature of the document** — formal, approved policies as PDF;
-  operational policies that change often as Word. Realistic, and each format
-  ends up with a restricted document, tables and procedures.
-- **B. Hard content in PDF** — tables and restricted documents in PDF, simple
-  content in Word. Stresses the PDF reader but leaves the Word reader barely
-  tested; artificial.
-- **C. Every document in both formats** — best coverage, but duplicate sources
-  with the same text force a decision on which one to cite.
+- **A. Según la naturaleza del documento** — las políticas formales y aprobadas,
+  en PDF; las políticas operativas que cambian a menudo, en Word. Realista, y
+  cada formato acaba con un documento restringido, tablas y procedimientos.
+- **B. El contenido difícil en PDF** — tablas y documentos restringidos en PDF,
+  contenido sencillo en Word. Pone a prueba a fondo el lector de PDF, pero deja
+  el lector de Word apenas probado; artificial.
+- **C. Cada documento en ambos formatos** — la mejor cobertura, pero las fuentes
+  duplicadas con el mismo texto obligan a decidir cuál se cita.
 
-Scanned PDFs:
+PDF escaneados:
 
-- **Digital PDFs only** — selectable text; no OCR.
-- **Include a scanned PDF** — realistic (an old signed policy), but adds OCR,
-  weight (ADR 0008) and recognition errors unrelated to the project's goals.
+- **Solo PDF digitales** — texto seleccionable; sin OCR.
+- **Incluir un PDF escaneado** — realista (una política antigua firmada), pero
+  añade OCR, peso (ADR 0008) y errores de reconocimiento ajenos a los objetivos
+  del proyecto.
 
-## Decision
+## Decisión
 
-**A. Formats follow the nature of each document**, and **only digital PDFs**
-are used (no scanned documents, no OCR).
+**A. Los formatos siguen la naturaleza de cada documento**, y **solo se usan PDF
+digitales** (sin documentos escaneados ni OCR).
 
-| # | Document | Access (ADR 0015) | Format |
-|---|----------|-------------------|--------|
-| 1 | Vacations and leave | General | PDF |
-| 2 | Remote and hybrid work | General | Word |
-| 3 | Compensation and salary bands | Restricted | PDF |
-| 4 | Training and development | General | Word |
-| 5 | Expenses and per diems | General | Word |
-| 5a | Expenses — approval limits by level (annex) | Restricted | Word |
-| 6 | Business travel | General | Word |
-| 7 | Code of conduct | General | PDF |
-| 8 | Information security and passwords | General | PDF |
-| 9 | Warehouse health and safety | General | PDF |
+| # | Documento | Acceso (ADR 0015) | Formato |
+|---|-----------|-------------------|---------|
+| 1 | Vacaciones y permisos | General | PDF |
+| 2 | Teletrabajo y trabajo híbrido | General | Word |
+| 3 | Retribución y bandas salariales | Restringido | PDF |
+| 4 | Formación y desarrollo | General | Word |
+| 5 | Gastos y dietas | General | Word |
+| 5a | Gastos — límites de aprobación por nivel (anexo) | Restringido | Word |
+| 6 | Viajes de trabajo | General | Word |
+| 7 | Código de conducta | General | PDF |
+| 8 | Seguridad de la información y contraseñas | General | PDF |
+| 9 | Seguridad y salud en el almacén | General | PDF |
 
-Coverage per format:
+Cobertura por formato:
 
-| Hard case | PDF | Word |
-|-----------|-----|------|
-| Restricted document | Compensation | Expenses annex |
-| Table | Salary bands; vacation days by seniority | Per diems; approval limits |
-| Numbered procedure | Security incident reporting; warehouse accident | Expense submission; training request |
+| Caso difícil | PDF | Word |
+|--------------|-----|------|
+| Documento restringido | Retribución | Anexo de gastos |
+| Tabla | Bandas salariales; días de vacaciones por antigüedad | Dietas; límites de aprobación |
+| Procedimiento numerado | Comunicación de incidentes de seguridad; accidente en el almacén | Presentación de gastos; solicitud de formación |
 
-## Consequences
+## Consecuencias
 
-- When the documents are written, the tables and procedures listed above must
-  actually be present in their documents, so both readers are exercised.
-- At least one PDF procedure should be long enough to cross a page break, and
-  PDFs should carry a running header or footer, so the reader's handling of
-  both is tested.
-- The ingestion component needs a reader for digital PDFs and one for .docx;
-  no OCR dependency.
-- Cross-policy questions naturally mix formats (e.g. remote work in Word with
-  information security in PDF).
-- The `v2` scenario (still open) must change documents in both formats
+- Cuando se redacten los documentos, las tablas y los procedimientos indicados
+  arriba deben estar realmente en sus documentos, para que se pongan a prueba
+  ambos lectores.
+- Al menos un procedimiento en PDF debe ser lo bastante largo para cruzar un
+  salto de página, y los PDF deben llevar una cabecera o un pie de página
+  continuos, para probar cómo trata el lector ambas cosas.
+- El componente de ingesta necesita un lector de PDF digitales y otro de .docx;
+  sin dependencia de OCR.
+- Las preguntas entre políticas mezclan formatos de forma natural (p. ej.,
+  teletrabajo en Word con seguridad de la información en PDF).
+- El escenario `v2` (aún pendiente) debe cambiar documentos de ambos formatos
   (ADR 0012).

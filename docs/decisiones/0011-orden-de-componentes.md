@@ -1,48 +1,50 @@
-# ADR 0011 — Component build order
+# ADR 0011 — Orden de construcción de los componentes
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-ADR 0010 builds the assistant component by component, each one complete before
-the next. Components depend on each other (ingestion → storage and search →
-generation → verification → interface, with access and traces across them);
-only the evaluation set depends on nothing but the policy documents, which do
-not exist yet and are written first as a preparation step. The order decides
-which risk is faced first.
+La ADR 0010 construye el asistente componente a componente, cada uno completo
+antes del siguiente. Los componentes dependen unos de otros (ingesta →
+almacenamiento y búsqueda → generación → verificación → interfaz, con el acceso
+y las trazas de forma transversal); solo el conjunto de evaluación no depende de
+nada más que de los documentos de política, que todavía no existen y se escriben
+primero como paso de preparación. El orden decide a qué riesgo se hace frente
+primero.
 
-## Alternatives considered
+## Alternativas consideradas
 
-- **Evaluation first, then the data flow** — every later component can be
-  measured as soon as it exists; slow, non-AI start.
-- **Data flow, evaluation last** — easiest to follow; answer quality is only
-  known at the end.
-- **Hardest first (per-sentence verification)** — resolves the biggest
-  unknown early, using hand-written inputs; starts with the most complex part.
-- **Interface first with fake answers** — visible early; conflicts with
-  finishing each component before the next.
+- **Primero la evaluación, después el flujo de datos** — cada componente
+  posterior puede medirse en cuanto existe; comienzo lento y sin IA.
+- **Flujo de datos, evaluación al final** — lo más fácil de seguir; la calidad de
+  las respuestas solo se conoce al final.
+- **Lo más difícil primero (verificación por frase)** — resuelve pronto la mayor
+  incógnita, con entradas escritas a mano; empieza por la parte más compleja.
+- **Primero la interfaz, con respuestas falsas** — visible pronto; choca con
+  terminar cada componente antes del siguiente.
 
-## Decision
+## Decisión
 
-**Evaluation first, then the data flow:**
+**Primero la evaluación, después el flujo de datos:**
 
-1. Evaluation set
-2. Ingestion
-3. Storage and search
-4. Generation with citations
-5. Verification
-6. Traces and access
-7. Interface
+1. Conjunto de evaluación
+2. Ingesta
+3. Almacenamiento y búsqueda
+4. Generación con citas
+5. Verificación
+6. Trazas y acceso
+7. Interfaz
 
-## Consequences
+## Consecuencias
 
-- The evaluation set must record, for each question, the expected source
-  fragment as well as the expected answer, so search can be measured before
-  generation exists.
-- Although traces and access come sixth, ingestion must already capture which
-  area (public or internal) each fragment belongs to, because search must
-  filter by role.
-- Each component is measured against the evaluation set as soon as it is
-  built, which limits the late-integration risk recorded in ADR 0010.
+- El conjunto de evaluación debe registrar, para cada pregunta, el fragmento de
+  origen esperado además de la respuesta esperada, para que la búsqueda pueda
+  medirse antes de que exista la generación.
+- Aunque las trazas y el acceso van en sexto lugar, la ingesta ya debe capturar
+  a qué área (pública o interna) pertenece cada fragmento, porque la búsqueda
+  debe filtrar por rol.
+- Cada componente se mide contra el conjunto de evaluación en cuanto se
+  construye, lo que limita el riesgo de integración tardía registrado en la
+  ADR 0010.

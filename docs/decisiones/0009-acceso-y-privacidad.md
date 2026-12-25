@@ -1,53 +1,57 @@
-# ADR 0009 — Access control and trace privacy
+# ADR 0009 — Control de acceso y privacidad de las trazas
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-ADR 0002 puts internal documents in scope, ADR 0004 adds an
-administrator who can force updates, and ADR 0006 records full traces with
-restricted access and a retention period. Who is who, who reads traces, and
-for how long they are kept were left open.
+La ADR 0002 incluye los documentos internos en el alcance, la ADR 0004 añade un
+administrador que puede forzar actualizaciones y la ADR 0006 registra trazas
+completas con acceso restringido y un periodo de conservación. Quedaron abiertos
+quién es quién, quién lee las trazas y durante cuánto tiempo se conservan.
 
-## Alternatives considered
+## Alternativas consideradas
 
-Identifying users:
+Identificación de los usuarios:
 
-- **Simulated users with a login** — a few test users (employee,
-  administrator); shows access control without external services.
-- **Corporate login (Google, Microsoft)** — what a real company would use;
-  significant setup.
-- **No login, role selector** — minimal effort; protects nothing.
+- **Usuarios simulados con inicio de sesión** — unos pocos usuarios de prueba
+  (empleado, administrador); muestra el control de acceso sin servicios
+  externos.
+- **Inicio de sesión corporativo (Google, Microsoft)** — lo que usaría una
+  empresa real; configuración considerable.
+- **Sin inicio de sesión, selector de rol** — esfuerzo mínimo; no protege nada.
 
-Who reads traces:
+Quién lee las trazas:
 
-- **Administrators only** — one privileged role.
-- **A separate audit role** — least privilege; one more role.
-- **Nobody through the interface** — traces read only from storage.
+- **Solo los administradores** — un único rol con privilegios.
+- **Un rol de auditoría independiente** — mínimo privilegio; un rol más.
+- **Nadie a través de la interfaz** — las trazas solo se leen desde el
+  almacenamiento.
 
-Retention:
+Conservación:
 
-- **30 days** — most privacy-friendly; little history.
-- **90 days** — usual balance between audit and privacy.
-- **1 year** — long history; much personal data accumulated.
+- **30 días** — lo más respetuoso con la privacidad; poco historial.
+- **90 días** — equilibrio habitual entre auditoría y privacidad.
+- **1 año** — historial largo; se acumulan muchos datos personales.
 
-## Decision
+## Decisión
 
-- **Simulated users with a login**: a small set of test users with two roles,
-  employee and administrator. In a real company this would be replaced by the
-  corporate login.
-- **Only administrators read traces.** Administrators also force updates
-  (ADR 0004).
-- **Traces are deleted after 90 days.**
+- **Usuarios simulados con inicio de sesión**: un pequeño conjunto de usuarios de
+  prueba con dos roles, empleado y administrador. En una empresa real se
+  sustituiría por el inicio de sesión corporativo.
+- **Solo los administradores leen las trazas.** Los administradores también
+  fuerzan las actualizaciones (ADR 0004).
+- **Las trazas se eliminan a los 90 días.**
 
-## Consequences
+## Consecuencias
 
-- Retrieval and answers must respect the role: internal documents are only
-  used for users allowed to see them.
-- Test users and their credentials are fixtures for development and must never
-  be real credentials or committed secrets.
-- Deleting traces after 90 days must happen automatically, not by hand.
-- One role holds both administration and audit; separating them is a possible
-  later improvement.
+- La recuperación y las respuestas deben respetar el rol: los documentos
+  internos solo se usan para los usuarios que tienen permiso para verlos.
+- Los usuarios de prueba y sus credenciales son datos de prueba para el
+  desarrollo y nunca deben ser credenciales reales ni secretos incluidos en el
+  repositorio.
+- La eliminación de las trazas a los 90 días debe hacerse automáticamente, no a
+  mano.
+- Un mismo rol reúne la administración y la auditoría; separarlas es una posible
+  mejora posterior.

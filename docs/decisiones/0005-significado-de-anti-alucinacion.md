@@ -1,65 +1,67 @@
-# ADR 0005 — What "anti-hallucination" means
+# ADR 0005 — Qué significa «anti-alucinación»
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
-- Amended: 2026-12-20 — vacation example adapted to Spain (ADR 0019); first
-  recorded as 20 vs. 14 days.
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
+- Enmendada: 2026-12-20 — ejemplo de las vacaciones adaptado a España (ADR 0019);
+  registrado inicialmente como 20 frente a 14 días.
 
-## Context
+## Contexto
 
-A language model hallucinates when it states something confidently that no
-source supports. In a policy assistant this means inventing a rule (e.g. "you
-get 30 working days of vacation" when the policy says 22). Hallucination cannot be
-eliminated, only reduced and made visible. Three behaviours had to be decided:
-what happens without enough information, how strictly answers must be backed,
-and when the check happens given progressive text (ADR 0004).
+Un modelo de lenguaje alucina cuando afirma con seguridad algo que ninguna
+fuente respalda. En un asistente de políticas, esto significa inventarse una
+norma (p. ej., «tienes 30 días laborables de vacaciones» cuando la política dice
+22). La alucinación no puede eliminarse, solo reducirse y hacerse visible. Había
+que decidir tres comportamientos: qué ocurre cuando no hay información
+suficiente, con qué rigor deben estar respaldadas las respuestas y cuándo se
+hace la comprobación, dado el texto progresivo (ADR 0004).
 
-## Alternatives considered
+## Alternativas consideradas
 
-Without enough information:
+Sin información suficiente:
 
-- **Abstain and redirect to HR** — minimal invention risk; sometimes fails to
-  answer when the answer exists (false negative).
-- **Answer the partial part and warn** — more useful; the boundary between
-  known and unknown must stay clear.
-- **Always answer with general knowledge** — exactly what anti-hallucination
-  tries to prevent.
+- **Abstenerse y remitir a RR. HH.** — riesgo mínimo de invención; a veces no
+  responde cuando la respuesta existe (falso negativo).
+- **Responder la parte conocida y avisar** — más útil; la frontera entre lo que
+  se sabe y lo que no debe quedar clara.
+- **Responder siempre con conocimiento general** — justo lo que la
+  anti-alucinación intenta evitar.
 
-Backing of answers:
+Respaldo de las respuestas:
 
-- **Every claim cited** — each statement comes from a policy fragment and is
-  cited.
-- **Policy-based answer, sources listed at the end** — simpler; an invented
-  sentence is harder to spot.
-- **General knowledge allowed if marked** — richer; employees may confuse
-  general rules with Acme policy.
+- **Toda afirmación citada** — cada afirmación procede de un fragmento de una
+  política y se cita.
+- **Respuesta basada en las políticas, con las fuentes enumeradas al final** —
+  más sencilla; es más difícil detectar una frase inventada.
+- **Conocimiento general permitido si se marca** — más rica; los empleados
+  pueden confundir las normas generales con la política de Acme.
 
-When to check, given progressive text:
+Cuándo comprobar, dado el texto progresivo:
 
-- **Check before showing** — never shows unchecked text; longer wait.
-- **Show, then check at the end** — fluid; an unbacked sentence may be visible
-  for a few seconds before it is flagged.
-- **Check sentence by sentence** — fluid and safe; most complex to build.
+- **Comprobar antes de mostrar** — nunca muestra texto sin comprobar; espera más
+  larga.
+- **Mostrar y comprobar al final** — fluida; una frase sin respaldo puede verse
+  durante unos segundos antes de marcarse.
+- **Comprobar frase a frase** — fluida y segura; la más compleja de construir.
 
-## Decision
+## Decisión
 
-- **Without enough information, the assistant abstains** with a message such as
-  "I did not find this in the current policies; please ask HR". This also
-  covers personal-case questions excluded in ADR 0003.
-- **Every claim is cited**: each statement in an answer must come from a policy
-  fragment and reference it.
-- **Each sentence is checked before it is shown**: the answer still appears
-  progressively, one verified sentence at a time.
+- **Sin información suficiente, el asistente se abstiene** con un mensaje como
+  «No he encontrado esto en las políticas vigentes; consulta a RR. HH.». Esto cubre
+  también las preguntas sobre casos personales excluidas en la ADR 0003.
+- **Toda afirmación se cita**: cada afirmación de una respuesta debe proceder de
+  un fragmento de una política y hacer referencia a él.
+- **Cada frase se comprueba antes de mostrarse**: la respuesta sigue apareciendo
+  de forma progresiva, una frase verificada cada vez.
 
-## Consequences
+## Consecuencias
 
-- The assistant needs a way to decide that evidence is insufficient; some
-  answerable questions will be refused, and that rate must be measured.
-- Answers carry citations per claim, which shapes both generation and the
-  interface.
-- Sentence-level checking adds a small delay per sentence and is the most
-  complex option; its cost and feasibility on the chosen hardware will weigh on
-  the technology decisions.
-- An unbacked sentence is never shown; what replaces it (removal, abstention
-  message) is decided during design.
+- El asistente necesita una forma de decidir que las pruebas son insuficientes;
+  algunas preguntas que tienen respuesta se rechazarán, y esa tasa debe medirse.
+- Las respuestas llevan citas por afirmación, lo que condiciona tanto la
+  generación como la interfaz.
+- La comprobación frase a frase añade un pequeño retraso por frase y es la
+  opción más compleja; su coste y su viabilidad en el hardware elegido pesarán en
+  las decisiones de tecnología.
+- Nunca se muestra una frase sin respaldo; qué la sustituye (eliminarla, un
+  mensaje de abstención) se decide durante el diseño.

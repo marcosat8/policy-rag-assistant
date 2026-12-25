@@ -1,55 +1,59 @@
-# ADR 0020 — How the PDF and Word files are generated
+# ADR 0020 — Cómo se generan los ficheros PDF y Word
 
-- Status: Accepted
-- Date: 2026-12-25
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-25
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-The text of every policy document (base and `v2`) is written as Markdown in
-`policies/` (ADR 0019), but the assistant ingests PDF and Word files
-(ADR 0012, ADR 0016). The files must therefore be produced from the Markdown
-sources, and the result must satisfy the requirements already decided:
+El texto de cada documento de política (base y `v2`) se redacta en Markdown en
+`policies/` (ADR 0019), pero el asistente ingiere ficheros PDF y Word
+(ADR 0012, ADR 0016). Por tanto, los ficheros deben producirse a partir de las
+fuentes Markdown, y el resultado debe cumplir los requisitos ya decididos:
 
-- Real tables in both formats (salary bands, vacation days, per diems,
-  approval limits — ADR 0016).
-- PDFs carry the running header and footer text defined in the fact sheet
-  (`policies/fact-sheet.md`, §1.4).
-- At least one PDF procedure crosses a page break (POL-OPS-001 §5).
-- Digital PDFs only, no scanned documents (ADR 0016).
-- The whole set (base and `v2`) is regenerable with one command, so the
-  Markdown stays the single source of truth.
+- Tablas reales en ambos formatos (bandas salariales, días de vacaciones,
+  dietas, límites de aprobación — ADR 0016).
+- Los PDF llevan el texto de cabecera y pie de página continuos definido en la
+  ficha de datos (`policies/fact-sheet.md`, §1.4).
+- Al menos un procedimiento en PDF cruza un salto de página (POL-OPS-001 §5).
+- Solo PDF digitales, sin documentos escaneados (ADR 0016).
+- Todo el conjunto (base y `v2`) se puede regenerar con un solo comando, de modo
+  que el Markdown sigue siendo la única fuente de verdad.
 
-Pandoc 3.9 is already installed on the owner's machine. The project uses
-Python 3.12 managed with uv (ADR 0013).
+Pandoc 3.9 ya está instalado en la máquina del responsable del proyecto. El
+proyecto usa Python 3.12 gestionado con uv (ADR 0013).
 
-## Alternatives considered
+## Alternativas consideradas
 
-- **1. Pandoc for everything** — excellent Markdown → Word conversion. PDF
-  needs an extra engine (LaTeX or an HTML engine), and running headers,
-  footers and page layout are harder to control.
-- **2. Everything in Python** — `python-docx` for Word and `weasyprint` or
-  `reportlab` for PDF. Full control, but Markdown → Word must be written by
-  hand (headings, numbered lists, tables).
-- **3. Mixed** — Pandoc for Word; Markdown → HTML plus a print stylesheet
-  rendered by `weasyprint` for PDF. Each format uses the tool that handles it
-  best; print CSS covers running headers and footers and page breaks.
+- **1. Pandoc para todo** — excelente conversión de Markdown → Word. El PDF
+  necesita un motor adicional (LaTeX o un motor HTML), y las cabeceras, los pies
+  de página continuos y la maquetación son más difíciles de controlar.
+- **2. Todo en Python** — `python-docx` para Word y `weasyprint` o `reportlab`
+  para PDF. Control total, pero la conversión de Markdown → Word hay que
+  escribirla a mano (títulos, listas numeradas, tablas).
+- **3. Mixta** — Pandoc para Word; Markdown → HTML más una hoja de estilos de
+  impresión renderizada con `weasyprint` para PDF. Cada formato usa la
+  herramienta que mejor lo maneja; el CSS de impresión cubre las cabeceras y
+  los pies de página continuos y los saltos de página.
 
-## Decision
+## Decisión
 
-**3. Mixed generation**: Word files are produced with Pandoc, and PDF files
-are produced from HTML with a print stylesheet rendered by `weasyprint`.
-A single command regenerates every file from `policies/`.
+**3. Generación mixta**: los ficheros Word se producen con Pandoc, y los
+ficheros PDF se producen a partir de HTML con una hoja de estilos de impresión
+renderizada con `weasyprint`. Un solo comando regenera todos los ficheros a
+partir de `policies/`.
 
-## Consequences
+## Consecuencias
 
-- The project gains `weasyprint` (and a Markdown → HTML step) as a
-  dependency of the document generator, managed with uv; Pandoc remains an
-  external tool the generator requires.
-- `weasyprint` on Windows needs the GTK/Pango libraries. If they cannot be
-  installed, the fallback for PDF is `reportlab`, recorded in a new ADR.
-- The print stylesheet must render the fact sheet's header and footer text
-  and let POL-OPS-001 §5 cross a page break; this is checked on the generated
-  PDF, closing the item left open in the policy-documents feature.
-- Where the generated files live and how the simulated repository exposes
-  them is decided with the simulated repository, not here.
+- El proyecto incorpora `weasyprint` (y un paso de Markdown → HTML) como
+  dependencia del generador de documentos, gestionada con uv; Pandoc sigue
+  siendo una herramienta externa que el generador necesita.
+- `weasyprint` en Windows necesita las librerías GTK/Pango. Si no pueden
+  instalarse, la alternativa para PDF es `reportlab`, registrada en una nueva
+  ADR.
+- La hoja de estilos de impresión debe renderizar el texto de cabecera y pie de
+  página de la ficha de datos y permitir que POL-OPS-001 §5 cruce un salto de
+  página; esto se comprueba en el PDF generado, lo que cierra el punto que
+  quedó pendiente en la funcionalidad de documentos de política.
+- Dónde residen los ficheros generados y cómo los expone el repositorio simulado
+  se decide junto con el repositorio simulado, no aquí.

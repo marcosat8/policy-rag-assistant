@@ -1,98 +1,109 @@
-# ADR 0019 — Conventions for writing the policy documents
+# ADR 0019 — Convenciones para redactar los documentos de política
 
-- Status: Accepted
-- Date: 2026-12-20
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-20
+- Decidido por: responsable del proyecto
+- Enmendada: 2026-12-25 — el idioma del repositorio, del código y de las ADR lo decide ahora la ADR 0022.
 
-## Context
+## Contexto
 
-The catalogue, access, formats, `v2` scenario and cross-references are fixed
-(ADR 0014–0018). Before the documents are written, three things were open:
+El catálogo, el acceso, los formatos, el escenario `v2` y las referencias
+cruzadas están fijados (ADR 0014–0018). Antes de redactar los documentos
+quedaban tres cosas pendientes:
 
-- the code scheme, deferred by ADR 0014 and used by citations (ADR 0006) and
-  cross-references (ADR 0018);
-- the language and country of the documents and questions, never decided;
-- who writes and who checks the documents.
+- el esquema de códigos, aplazado por la ADR 0014 y usado por las citas
+  (ADR 0006) y las referencias cruzadas (ADR 0018);
+- el idioma y el país de los documentos y de las preguntas, nunca decididos;
+- quién redacta y quién revisa los documentos.
 
-A policy code identifies a document and must stay stable across versions; the
-version is separate metadata (ADR 0012).
+Un código de política identifica un documento y debe mantenerse estable entre
+versiones; la versión es un metadato aparte (ADR 0012).
 
-## Alternatives considered
+## Alternativas consideradas
 
-Code scheme:
+Esquema de códigos:
 
-- **A. Area + number** (`POL-HR-001`, `POL-FIN-001`) — the code tells the
-  department; each area numbers independently.
-- **B. Sequential number** (`POL-001` … `POL-011`) — simplest; carries no
-  meaning.
-- **C. Version inside the code** (`POL-FIN-001-v2`) — every new version changes
-  the identifier and breaks every reference to it; rejected.
+- **A. Área + número** (`POL-HR-001`, `POL-FIN-001`) — el código indica el
+  departamento; cada área numera por su cuenta.
+- **B. Número secuencial** (`POL-001` … `POL-011`) — lo más sencillo; no aporta
+  significado.
+- **C. Versión dentro del código** (`POL-FIN-001-v2`) — cada nueva versión cambia
+  el identificador y rompe todas las referencias a él; descartada.
 
-Language and country:
+Idioma y país:
 
-- **Spanish (Argentina)** — first proposal.
-- **English** — consistent with the repository, unrealistic for Acme.
-- **Spanish documents with some English questions** — tests cross-language
-  retrieval, an unwanted extra difficulty.
-- **Spanish (Spain)** — chosen by the owner as a custom answer.
+- **Español (Argentina)** — primera propuesta.
+- **Inglés** — coherente con el repositorio, poco realista para Acme.
+- **Documentos en español con algunas preguntas en inglés** — prueba la
+  recuperación entre idiomas, una dificultad añadida no deseada.
+- **Español (España)** — elegido por el responsable del proyecto como respuesta
+  propia.
 
-Writing process:
+Proceso de redacción:
 
-- **Agent drafts everything, owner reviews at the end** — fast; heavy review.
-- **Fact sheet first** — owner approves every hard fact, then the documents are
-  drafted from it.
-- **Owner writes some documents** — not the focus of the project (ADR 0001).
-- **One subagent drafts and another subagent reviews** — chosen by the owner
-  as a custom answer, allowing the process to be adjusted if needed.
+- **El agente redacta todo y el responsable del proyecto revisa al final** —
+  rápido; revisión pesada.
+- **Primero la ficha de datos** — el responsable del proyecto aprueba cada dato
+  concreto y después se redactan los documentos a partir de ella.
+- **El responsable del proyecto redacta algunos documentos** — no es el foco del
+  proyecto (ADR 0001).
+- **Un subagente redacta y otro subagente revisa** — elegida por el responsable
+  del proyecto como respuesta propia, lo que permite ajustar el proceso si hace
+  falta.
 
-## Decision
+## Decisión
 
-- **Codes: area + number.** Areas: `HR` (people), `FIN` (finance), `CMP`
-  (compliance), `SEC` (security), `OPS` (operations). An annex takes its
-  parent's code plus `-A`. **A removed code is never reused.**
+- **Códigos: área + número.** Áreas: `HR` (personas), `FIN` (finanzas), `CMP`
+  (cumplimiento normativo), `SEC` (seguridad), `OPS` (operaciones). Un anexo
+  toma el código de su documento padre más `-A`. **Un código retirado nunca se
+  reutiliza.**
 
-  | Code | Document | Version |
-  |------|----------|---------|
-  | POL-HR-001 | Vacations and leave | base, `v2` |
-  | POL-HR-002 | Remote and hybrid work | base |
-  | POL-HR-003 | Compensation and salary bands (restricted) | base, `v2` |
-  | POL-HR-004 | Training and development | base, `v2` (reference only) |
-  | POL-FIN-001 | Expenses and per diems | base, `v2` |
-  | POL-FIN-001-A | Expenses — approval limits by level (restricted) | base |
-  | POL-FIN-002 | Business travel | base only (removed in `v2`) |
-  | POL-CMP-001 | Code of conduct | base |
-  | POL-SEC-001 | Information security and passwords | base |
-  | POL-SEC-002 | AI usage | `v2` only (new) |
-  | POL-OPS-001 | Warehouse health and safety | base |
+  | Código | Documento | Versión |
+  |--------|-----------|---------|
+  | POL-HR-001 | Vacaciones y permisos | base, `v2` |
+  | POL-HR-002 | Teletrabajo y trabajo híbrido | base |
+  | POL-HR-003 | Retribución y bandas salariales (restringido) | base, `v2` |
+  | POL-HR-004 | Formación y desarrollo | base, `v2` (solo la referencia) |
+  | POL-FIN-001 | Gastos y dietas | base, `v2` |
+  | POL-FIN-001-A | Gastos — límites de aprobación por nivel (restringido) | base |
+  | POL-FIN-002 | Viajes de trabajo | solo base (retirada en `v2`) |
+  | POL-CMP-001 | Código de conducta | base |
+  | POL-SEC-001 | Seguridad de la información y contraseñas | base |
+  | POL-SEC-002 | Uso de la IA | solo `v2` (nueva) |
+  | POL-OPS-001 | Seguridad y salud en el almacén | base |
 
-- **Everything is set in Spain.** Acme Logística S.A. is a Spanish company:
-  documents are written in Spanish from Spain, amounts are in euros, and
-  policies are consistent with Spanish labour rules (for example, the
-  statutory minimum of 30 calendar days of vacation, usually expressed as 22
-  working days). Evaluation questions are written in Spanish from Spain. The
-  repository, code and ADRs stay in English.
-- **Writing process:**
-  1. A writer subagent first drafts a **fact sheet** with every hard fact
-     (days, amounts, limits, salary bands, procedure steps, section numbers,
-     cross-references and every `v2` change), then drafts the documents from
-     it.
-  2. A separate reviewer subagent checks the fact sheet and the documents
-     against ADR 0003–0019: no restricted data in general documents, every
-     reference pointing to an existing section, the hard cases present in both
-     formats, `v2` changes complete, and no Argentine or non-Spanish usage.
-  3. The owner reads the reviewer's findings and approves the result (ADR
-     0001). The writer fixes what the review finds before approval.
+- **Todo se sitúa en España.** Acme Logística S.A. es una empresa española: los
+  documentos se redactan en español de España, los importes están en euros y
+  las políticas son coherentes con la normativa laboral española (por ejemplo,
+  el mínimo legal de 30 días naturales de vacaciones, que suele expresarse como
+  22 días laborables). Las preguntas de evaluación se redactan en español de
+  España. El repositorio, el código y las ADR siguen en inglés (sustituido por
+  la ADR 0022).
+- **Proceso de redacción:**
+  1. Un subagente redactor elabora primero una **ficha de datos** con todos los
+     datos concretos (días, importes, límites, bandas salariales, pasos de los
+     procedimientos, números de sección, referencias cruzadas y todos los
+     cambios de `v2`) y después redacta los documentos a partir de ella.
+  2. Un subagente revisor distinto comprueba la ficha de datos y los documentos
+     frente a las ADR 0003–0019: ningún dato restringido en los documentos
+     generales, todas las referencias remiten a una sección existente, los casos
+     difíciles están presentes en ambos formatos, los cambios de `v2` están
+     completos y no hay usos argentinos ni ajenos al español de España.
+  3. El responsable del proyecto lee las observaciones del revisor y aprueba el
+     resultado (ADR 0001). El redactor corrige lo que encuentra la revisión
+     antes de la aprobación.
 
-## Consequences
+## Consecuencias
 
-- Spain changes the vacation fact fixed earlier: 14 → 15 days is below the
-  Spanish statutory minimum. The `v2` change becomes **22 → 23 working days**,
-  and ADR 0004, 0005, 0007 and 0017 are amended accordingly.
-- The approved fact sheet is the source of truth for the evaluation set
-  (ADR 0007): every expected answer must be traceable to it.
-- Producing the actual PDF and Word files is a later step and needs tools;
-  that technology choice is a separate decision. The documents are first
-  written as text.
-- Spanish legal context can be referenced where natural (e.g. remote work
-  compensation, occupational risk prevention, data protection), but the
-  documents are fictional company policies, not legal advice.
+- España cambia el dato de vacaciones fijado antes: 14 → 15 días está por debajo
+  del mínimo legal español. El cambio de `v2` pasa a ser **22 → 23 días
+  laborables**, y las ADR 0004, 0005, 0007 y 0017 se enmiendan en consecuencia.
+- La ficha de datos aprobada es la fuente de verdad del conjunto de evaluación
+  (ADR 0007): cada respuesta esperada debe poder trazarse hasta ella.
+- Producir los ficheros PDF y Word reales es un paso posterior y requiere
+  herramientas; esa elección tecnológica es una decisión aparte. Los documentos
+  se redactan primero como texto.
+- Puede hacerse referencia al contexto legal español donde resulte natural
+  (p. ej., la compensación del teletrabajo, la prevención de riesgos laborales,
+  la protección de datos), pero los documentos son políticas ficticias de una
+  empresa, no asesoramiento jurídico.

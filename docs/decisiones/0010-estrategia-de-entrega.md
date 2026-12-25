@@ -1,39 +1,43 @@
-# ADR 0010 — Delivery strategy
+# ADR 0010 — Estrategia de entrega
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-Phase 0 set an ambitious scope (multi-policy questions, per-sentence
-verification, full traces) and ADR 0008 sets the available time at about
-20 hours per week (first recorded as a few hours per week). The order in which the system is built decides when it first becomes
-usable and when problems are discovered.
+La fase 0 fijó un alcance ambicioso (preguntas sobre varias políticas,
+verificación por frase, trazas completas) y la ADR 0008 fija el tiempo
+disponible en unas 20 horas por semana (registrado inicialmente como unas pocas
+horas por semana). El orden en que se construye el sistema decide cuándo es
+utilizable por primera vez y cuándo se descubren los problemas.
 
-## Alternatives considered
+## Alternativas consideradas
 
-- **End to end first** — a minimal version covering the whole path (read the
-  documents, search, answer with a citation), then add layers (per-sentence
-  verification, login, traces); something usable early.
-- **Component by component, complete** — each part is finished before the next
-  one starts; nothing usable until the end.
-- **Cut scope now** — reopen phase 0 decisions (e.g. check at the end instead of
-  per sentence) to fit less time.
+- **De extremo a extremo primero** — una versión mínima que cubre todo el
+  recorrido (leer los documentos, buscar, responder con una cita) y después se
+  añaden capas (verificación por frase, inicio de sesión, trazas); algo
+  utilizable pronto.
+- **Componente a componente, completo** — cada parte se termina antes de empezar
+  la siguiente; nada es utilizable hasta el final.
+- **Recortar el alcance ahora** — reabrir decisiones de la fase 0 (p. ej.,
+  comprobar al final en lugar de frase a frase) para ajustarse a menos tiempo.
 
-## Decision
+## Decisión
 
-**Component by component, complete.** Each component is designed, built and
-tested in full before the next one starts.
+**Componente a componente, completo.** Cada componente se diseña, se construye y
+se prueba por completo antes de empezar el siguiente.
 
-## Consequences
+## Consecuencias
 
-- The assistant is not usable end to end until the last component is done;
-  at about 20 hours per week this is expected to take weeks to a few months.
-- Problems that only appear when components work together (e.g. text extracted
-  in a form that searching handles badly) are discovered late. To limit this,
-  each component must define the exact data it hands to the next one and be
-  tested against that contract.
-- The evaluation set (ADR 0007) can only measure the full assistant at the end;
-  each component needs its own checks in the meantime.
-- The order of components must be decided explicitly before building starts.
+- El asistente no es utilizable de extremo a extremo hasta que se termina el
+  último componente; con unas 20 horas por semana, se prevé que esto lleve de
+  unas semanas a unos pocos meses.
+- Los problemas que solo aparecen cuando los componentes trabajan juntos (p. ej.,
+  texto extraído en una forma que la búsqueda maneja mal) se descubren tarde.
+  Para limitarlo, cada componente debe definir los datos exactos que entrega al
+  siguiente y probarse contra ese contrato.
+- El conjunto de evaluación (ADR 0007) solo puede medir el asistente completo al
+  final; entretanto, cada componente necesita sus propias comprobaciones.
+- El orden de los componentes debe decidirse explícitamente antes de empezar a
+  construir.

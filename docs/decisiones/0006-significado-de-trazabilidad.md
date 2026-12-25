@@ -1,51 +1,58 @@
-# ADR 0006 — What "traceability" means
+# ADR 0006 — Qué significa «trazabilidad»
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-Traceability means being able to answer "where did this answer come from?".
-Two audiences ask it: the employee reading an answer, and Acme when something
-goes wrong and it must reconstruct what the assistant said and why. Employee
-questions can reveal personal matters (e.g. sick leave), so recording them is
-useful for audits but means storing personal data.
+Trazabilidad significa poder responder a «¿de dónde ha salido esta respuesta?».
+La pregunta la hacen dos públicos: el empleado que lee una respuesta, y Acme
+cuando algo sale mal y tiene que reconstruir qué dijo el asistente y por qué.
+Las preguntas de los empleados pueden revelar asuntos personales (p. ej., una
+baja por enfermedad), así que registrarlas es útil para las auditorías, pero
+supone almacenar datos personales.
 
-## Alternatives considered
+## Alternativas consideradas
 
-What the employee sees for each citation:
+Qué ve el empleado en cada cita:
 
-- **Link to the policy only** — simple; the employee must find the paragraph.
-- **Link and quoted fragment** — verifiable at a glance.
-- **Link, quoted fragment, and policy version and effective date** — adds the
-  policy code, version and effective date (stored as document metadata) and
-  the date the data was last updated (ADR 0004).
+- **Solo el enlace a la política** — sencillo; el empleado tiene que buscar el
+  párrafo.
+- **Enlace y fragmento citado** — verificable de un vistazo.
+- **Enlace, fragmento citado, y versión y fecha de entrada en vigor de la
+  política** — añade el código, la versión y la fecha de entrada en vigor de la
+  política (almacenados como metadatos del documento) y la fecha de la última
+  actualización de los datos (ADR 0004).
 
-What the system records per question:
+Qué registra el sistema por cada pregunta:
 
-- **Nothing** — maximum privacy; impossible to audit or measure quality.
-- **Technical trace without the question** — fragments used, rejected sentences
-  and data version, but not the question text or who asked; partial audit.
-- **Full trace with a retention period** — question, answer, fragments,
-  verification results and data version, deleted after a set period, with
-  restricted access.
-- **Full trace kept forever** — complete audit; accumulates personal data
-  without limit.
+- **Nada** — máxima privacidad; imposible auditar o medir la calidad.
+- **Traza técnica sin la pregunta** — fragmentos usados, frases rechazadas y
+  versión de los datos, pero no el texto de la pregunta ni quién la hizo;
+  auditoría parcial.
+- **Traza completa con un periodo de conservación** — pregunta, respuesta,
+  fragmentos, resultados de la verificación y versión de los datos, que se
+  eliminan tras un periodo fijado, con acceso restringido.
+- **Traza completa conservada para siempre** — auditoría completa; acumula datos
+  personales sin límite.
 
-## Decision
+## Decisión
 
-- **Each citation shows the link, the quoted fragment, and the policy's code,
-  version and effective date**, plus the date the data was last updated.
-- **Every question is recorded as a full trace** (question, answer, fragments
-  used, per-sentence verification results, data version), **with restricted
-  access and deletion after a retention period**.
+- **Cada cita muestra el enlace, el fragmento citado, y el código, la versión y
+  la fecha de entrada en vigor de la política**, además de la fecha de la última
+  actualización de los datos.
+- **Cada pregunta se registra como una traza completa** (pregunta, respuesta,
+  fragmentos usados, resultados de la verificación por frase, versión de los
+  datos), **con acceso restringido y eliminación tras un periodo de
+  conservación**.
 
-## Consequences
+## Consecuencias
 
-- Policy code, version and effective date must be captured as data from each
-  policy, not only its text.
-- The per-sentence verification of ADR 0005 must produce results that can be
-  stored in the trace.
-- The retention period and who may read traces are open questions for the
-  constraints phase; traces contain personal data and are treated as such.
+- El código, la versión y la fecha de entrada en vigor de cada política deben
+  capturarse como datos de la política, no solo su texto.
+- La verificación por frase de la ADR 0005 debe producir resultados que puedan
+  almacenarse en la traza.
+- El periodo de conservación y quién puede leer las trazas son cuestiones
+  abiertas para la fase de restricciones; las trazas contienen datos personales y
+  se tratan como tales.

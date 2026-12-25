@@ -1,74 +1,79 @@
-# ADR 0014 — Catalogue of Acme Logística policies
+# ADR 0014 — Catálogo de políticas de Acme Logística
 
-- Status: Accepted
-- Date: 2026-12-18
-- Decided by: project owner
+- Estado: Aceptada
+- Fecha: 2026-12-18
+- Decidido por: responsable del proyecto
 
-## Context
+## Contexto
 
-The policy documents are written for this project (ADR 0012), and writing them
-comes before the evaluation set (ADR 0011). The set of policies decides which
-questions the assistant can be tested on, so each policy must earn its place by
-producing at least one of the cases earlier decisions require:
+Los documentos de política se redactan para este proyecto (ADR 0012), y
+redactarlos va antes que el conjunto de evaluación (ADR 0011). El conjunto de
+políticas determina sobre qué preguntas se puede probar el asistente, así que
+cada política debe ganarse su sitio aportando al menos uno de los casos que
+exigen las decisiones anteriores:
 
-- single facts and step-by-step procedures (ADR 0003);
-- questions that combine several policies (ADR 0003);
-- internal documents readable only by an authorised role (ADR 0009);
-- `v2` changes: a changed fact, an added policy, a removed policy (ADR 0007,
-  ADR 0012).
+- datos concretos y procedimientos paso a paso (ADR 0003);
+- preguntas que combinan varias políticas (ADR 0003);
+- documentos internos que solo puede leer un rol autorizado (ADR 0009);
+- cambios de `v2`: un dato modificado, una política añadida, una política
+  retirada (ADR 0007, ADR 0012).
 
-The project must stay light enough for a personal PC (ADR 0008), so the
-catalogue must be large enough for cross-policy questions but small enough to
-write and maintain by hand.
+El proyecto debe seguir siendo lo bastante ligero para un ordenador personal
+(ADR 0008), así que el catálogo debe ser lo bastante grande para preguntas entre
+políticas, pero lo bastante pequeño para redactarlo y mantenerlo a mano.
 
-## Alternatives considered
+## Alternativas consideradas
 
-Candidate policies, by area:
+Políticas candidatas, por área:
 
-- **People and HR** — vacations and leave; remote/hybrid work; working hours,
-  attendance and overtime; compensation and salary bands; training and
-  development; onboarding/offboarding.
-- **Money** — expenses and per diems; business travel; purchasing and approval
-  limits.
-- **Conduct and compliance** — code of conduct; whistleblowing channel;
-  harassment and discrimination.
-- **Security and technology** — acceptable use of systems and equipment;
-  information security and passwords; personal data protection.
-- **Logistics-specific** — warehouse health and safety; fleet vehicle use.
+- **Personas y RR. HH.** — vacaciones y permisos; teletrabajo/trabajo híbrido;
+  jornada, asistencia y horas extraordinarias; retribución y bandas salariales;
+  formación y desarrollo; incorporación/salida.
+- **Dinero** — gastos y dietas; viajes de trabajo; compras y límites de
+  aprobación.
+- **Conducta y cumplimiento normativo** — código de conducta; canal de
+  denuncias; acoso y discriminación.
+- **Seguridad y tecnología** — uso aceptable de sistemas y equipos; seguridad de
+  la información y contraseñas; protección de datos personales.
+- **Propias de la logística** — seguridad y salud en el almacén; uso de los
+  vehículos de la flota.
 
-Catalogue size:
+Tamaño del catálogo:
 
-- **Fewer than 6 policies** — little to write; almost no cross-policy questions.
-- **8 to 10 policies** — enough cross-references and procedures; manageable.
-- **More than 12 policies** — richest evaluation; much text to write and keep
-  consistent.
+- **Menos de 6 políticas** — poco que redactar; casi ninguna pregunta entre
+  políticas.
+- **De 8 a 10 políticas** — suficientes referencias cruzadas y procedimientos;
+  manejable.
+- **Más de 12 políticas** — la evaluación más rica; mucho texto que redactar y
+  mantener coherente.
 
-## Decision
+## Decisión
 
-**Acme Logística has nine policies:**
+**Acme Logística tiene nueve políticas:**
 
-| # | Policy | Main role in the evaluation |
-|---|--------|-----------------------------|
-| 1 | Vacations and leave | Single facts; `v2` candidate |
-| 2 | Remote and hybrid work | Cross-policy (expenses, information security) |
-| 3 | Compensation and salary bands | Internal document (salary bands, not individual salaries) |
-| 4 | Training and development | Procedure; cross-policy (expenses) |
-| 5 | Expenses and per diems | Numbered procedure; hub of cross-references |
-| 6 | Business travel | Cross-policy (expenses) |
-| 7 | Code of conduct | Cross-policy (gifts, conflicts of interest) |
-| 8 | Information security and passwords | Procedure (incident reporting) |
-| 9 | Warehouse health and safety | Procedure; gives Acme its logistics identity |
+| # | Política | Papel principal en la evaluación |
+|---|----------|----------------------------------|
+| 1 | Vacaciones y permisos | Datos concretos; candidata para `v2` |
+| 2 | Teletrabajo y trabajo híbrido | Entre políticas (gastos, seguridad de la información) |
+| 3 | Retribución y bandas salariales | Documento interno (bandas salariales, no salarios individuales) |
+| 4 | Formación y desarrollo | Procedimiento; entre políticas (gastos) |
+| 5 | Gastos y dietas | Procedimiento numerado; centro de las referencias cruzadas |
+| 6 | Viajes de trabajo | Entre políticas (gastos) |
+| 7 | Código de conducta | Entre políticas (regalos, conflictos de intereses) |
+| 8 | Seguridad de la información y contraseñas | Procedimiento (comunicación de incidentes) |
+| 9 | Seguridad y salud en el almacén | Procedimiento; da a Acme su identidad logística |
 
-## Consequences
+## Consecuencias
 
-- With only two roles (employee and administrator, ADR 0009), "internal"
-  means readable by administrators only. A middle role (for example, a
-  manager) would need a new ADR that changes ADR 0009.
-- Still open, as separate decisions before writing the documents:
-  - which policies are public and which are internal;
-  - which policies are PDF and which are Word;
-  - the `v2` scenario: which fact changes, which policy is added and which is
-    removed (an added policy may come from the rejected candidates above);
-  - the cross-references between policies.
-- Policy codes (used as document metadata, ADR 0006) are assigned when the
-  documents are written.
+- Con solo dos roles (empleado y administrador, ADR 0009), «interno» significa
+  que solo lo pueden leer los administradores. Un rol intermedio (por ejemplo,
+  un mando) necesitaría una nueva ADR que modifique la ADR 0009.
+- Quedan pendientes, como decisiones separadas antes de redactar los
+  documentos:
+  - qué políticas son públicas y cuáles internas;
+  - qué políticas son PDF y cuáles Word;
+  - el escenario `v2`: qué dato cambia, qué política se añade y cuál se retira
+    (una política añadida puede salir de las candidatas descartadas arriba);
+  - las referencias cruzadas entre políticas.
+- Los códigos de política (usados como metadatos del documento, ADR 0006) se
+  asignan cuando se redacten los documentos.
