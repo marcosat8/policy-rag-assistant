@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 .env
+
+# Generated policy files (ADR 0021)
+build/

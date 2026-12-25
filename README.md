@@ -19,10 +19,11 @@ ADR 0011.
 
 Problem definition, constraints, the environment manager, the policy
 catalogue, which policies are restricted, their formats, the `v2` scenario,
-the cross-references and the writing conventions are decided
-(ADR 0001–0019). The text of the policy documents (base and `v2`) and their
-fact sheet are written in [`policies/`](policies/). Next: producing the PDF and
-Word files and the simulated repository, then the evaluation set.
+the cross-references, the writing conventions, how the PDF and Word files
+are generated and where they are written are decided (ADR 0001–0021). The text of the policy documents
+(base and `v2`) and their fact sheet are written in [`policies/`](policies/).
+Next: producing the PDF and Word files and the simulated repository, then the
+evaluation set.
 
 ## Requirements
 
