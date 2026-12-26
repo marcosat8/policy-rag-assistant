@@ -21,7 +21,7 @@ código. Las decisiones de diseño y sus motivos están en `docs/decisiones/` (A
 
 ## Idioma (ADR 0022)
 
-- Todo en español de España, sin voseo ni usos latinoamericanos: la conversación
+- Todo en español de España: la conversación
   con el responsable, las ADR, los README, este fichero y los documentos de
   tareas.
 - Código: nombres de funciones, variables, clases y módulos en inglés;
